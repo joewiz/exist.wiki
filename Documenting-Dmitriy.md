@@ -125,17 +125,17 @@ That is cover use case where full document showing. In case when search result s
         SAXSerializer xmlout = (SAXSerializer) serializerPool.borrowObject(SAXSerializer.class);
         try {
         	//setup pipes
-		xmlout.setOutput(writer, props);
+        	xmlout.setOutput(writer, props);
 
-		highlighter.setNextInChain(xmlout);
+        	highlighter.setNextInChain(xmlout);
 
-		serializer.setReceiver(highlighter);
+        	serializer.setReceiver(highlighter);
 
-		//serialize
-	        serializer.toReceiver(proxy, false, true);
+        	//serialize
+        	serializer.toReceiver(proxy, false, true);
 
-	        //get result
-	        return writer.toString();
+        	//get result
+        	return writer.toString();
         } finally {
         	serializerPool.returnObject(xmlout);
         }
