@@ -12,9 +12,18 @@ This page was started to allow community contributions of documentation for thes
 
 ## Latest Metas Storage
 
-Metas Storage is _____. 
+Metas Storage refers to a feature called Metadata Storage. Metadata Storage consists of two extensions, `metadata-interface` and `metadata-sleepycat`. 
 
-It is [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties` and ____ in `conf.xml`.
+The purpose of the Metadata Storage extension is to allow arbitrary metadata to be attached to documents stored in the database. Without this extension, eXist only stores limited metadata about documents: parent collection name, document name, date created, date modified, owner, and permissions. The Metadata Storage extension allows the following items to be stored:
+
+- ____
+- ____
+
+The latest features added to Metadata Storage are:
+
+- Use Lucene as the index for storing metadata
+
+It is [ ] enabled by default [ ] enabled by setting `include.feature.metadata` to `true` and `include.feature.metadata.sleepycat` to `true` in `extensions/build.properties` and ____ in `conf.xml`.
 
 
 ## Lucene & NGram Configuration Java API
