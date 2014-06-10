@@ -109,7 +109,7 @@ That is cover use case where full document showing. In case when search result s
         }
     }
 
-private String queryResult2String(DBBroker broker, NodeProxy proxy, int chunkOffset, byte mode) throws SAXException, XPathException {
+    private String queryResult2String(DBBroker broker, NodeProxy proxy, int chunkOffset, byte mode) throws SAXException, XPathException {
         Properties props = new Properties();
         props.setProperty(OutputKeys.INDENT, "no");
         
