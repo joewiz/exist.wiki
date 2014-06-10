@@ -66,12 +66,16 @@ The following are links to descriptions of previous attempts to add faceted sear
 - Ron van den Branden: <http://rvdb.wordpress.com/2010/10/06/mimicking-faceted-searching-in-exist/>
 - Anne Schuth <http://www.anneschuth.nl/wp-content/uploads/2012/08/presentation-export.pdf>
 
-This commit overcomes the shortcomings mentioned in this article.
+This commit overcomes the shortcomings mentioned in these articles: speed, flexibility, and scalability.
 
 ### How to create a faceted index definition
 
 - ____
 - ____
+
+### Function definitions
+
+The `ft:facet-search()` functions are documented at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/xquery/lucene>. (Until this function's documentation is available on exist-db.org, you can see it on your local development machine if you rebuild eXist-db with Dmitriy's commit and re-generate the function documentation.)
 
 ### Sample query 
 
