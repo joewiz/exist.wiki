@@ -83,6 +83,7 @@ These APIs are [ ] documented in Java docs and understandable to a Java develope
 ## Chunk Around Match Highlighter
 
 eXist-db's match highlighting return
+
     <root>
         <para>some paragraph with <hi><exist:match>mixed</exist:match></hi> content.</para>
         <para>another paragraph with <note><hi>nested</hi> inner</note> elements.</para>
