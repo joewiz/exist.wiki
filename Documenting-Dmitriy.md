@@ -67,6 +67,19 @@ The following are links to descriptions of previous attempts to add faceted sear
 
 This commit overcomes the shortcomings mentioned in this article.
 
+### How to create a faceted index definition
+
+- ____
+- ____
+
+### Sample query 
+
+Taken from <http://markmail.org/message/ehowlbawledsfiv3>:
+
+```xquery
+ft:facet-search("/db", "cat1:(p* OR d*) cat2:something", 1000, fn:false(), (<count num="10">cat1</count>), (<sort type="string" reverse="false">cat3</sort>))
+```
+
 The faceted search Java & XQuery functions are [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties`, _____ in `extensions/indexes/local.build.properties`, and _____ in `conf.xml`.
 
 
