@@ -8,7 +8,7 @@ On June 9, 2014, @shabanovd submitted [pull request #232](https://github.com/eXi
 > 4. facet search java & xquery functions;
 > 5. bugfixes.
 
-This page was started to allow community contributions of documentation for these features. @shabanovd and @caseydawsonjordan have kindly offered to help.  
+This page was started to allow @shabanovd and others in the community to collaborate on documentation for these features. Thankfully, @shabanovd and @caseydawsonjordan have kindly offered to help. 
 
 CAVEAT: This document should be considered a draft and may contain incorrect information; once completed and verified, it will be added to the eXist-db documentation.
 
