@@ -82,10 +82,18 @@ These APIs are [ ] documented in Java docs and understandable to a Java develope
 
 ## Chunk Around Match Highlighter
 
-Until now, eXist-db's match highlighting has had the following problems, fixed by this commit:
+eXist-db's match highlighting return
+<root>
+    <para>some paragraph with <hi><exist:match>mixed</exist:match></hi> content.</para>
+    <para>another paragraph with <note><hi>nested</hi> inner</note> elements.</para>
+    <para>a third paragraph with <term>term</term>.</para>
+    <para>double match double match</para>
+</root>
 
-- _____
-- _____
+That is cover use case where full document showing. In case when search result show match place(s) only eXist's match highlighting produce too much data. Chunk around match highlighting allow to cutoff and get result like
+
+<para><exist:cutoff/>with <hi><exist:match>mixed</exist:match></hi> cont<exist:cutoff/></para>
+
 
 ### Example
 
