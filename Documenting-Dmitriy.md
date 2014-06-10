@@ -35,7 +35,7 @@ return ID for meta [key-value pair]
 ### How to get a value by key
 
 ```xquery
-- md:get-value-by-url("/db/document-or-collection", "key")
+md:get-value-by-url("/db/document-or-collection", "key")
 ```
 
 return meta's value
@@ -54,14 +54,16 @@ return sequence of documents that have give meta
 md:delete($document, "key")
 ```
 
-### each resource at metas storage have unique id
+### Each resource at metas storage have unique id
 
-to get resource id:
+That id assigned when resource created first time. Id do not change on resource move. This mean that id do not depend on resource location (path).
+
+to get resource's id:
 ```xquery 
 md:uuid-by-url("/db/document-or-collection")
 ```
 
-to get document by it id
+to get document by id
 ```xquery 
 md:document-by-uuid("resource-uuid")
 ```
