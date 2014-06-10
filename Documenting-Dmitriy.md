@@ -98,36 +98,53 @@ That is cover use case where full document showing. In case when search result s
 
 ### Example
 
-Given the following document:
+```java
+    @Test
+    public void chunkTests() {
+        try (DBBroker broker = db.authenticate("admin", "pass")) {
+            XQuery xquery = broker.getXQueryService();
+            Sequence seq = xquery.execute("//para[ft:query(., 'mixed')]", null, AccessContext.TEST);
 
-    <root> 
-        <para>some paragraph with <hi>mixed</hi> content.</para> 
-        <para>another paragraph with <note><hi>nested</hi> inner</note> elements.</para> 
-        <para>a third paragraph with <term>term</term>.</para> 
-        <para>double match double match</para> 
-    </root>
+            String result = queryResult2String(broker, (NodeProxy)seq.itemAt(0), 5, LuceneMatchChunkListener.CHUNK);
+        }
+    }
 
-And the following index definition:
+private String queryResult2String(DBBroker broker, NodeProxy proxy, int chunkOffset, byte mode) throws SAXException, XPathException {
+        Properties props = new Properties();
+        props.setProperty(OutputKeys.INDENT, "no");
+        
+        Serializer serializer = broker.getSerializer();
+        serializer.reset();
+        
+        LuceneMatchChunkListener highlighter = new LuceneMatchChunkListener(getLuceneIndex(), chunkOffset, mode);
+        highlighter.reset(broker, proxy);
 
-    <collection xmlns="http://exist-db.org/collection-config/1.0"> 
-        <index> 
-            <fulltext default="none"/> 
-            <text qname="para"/> 
-            <text qname="term"/> 
-        </index> 
-    </collection>
+        final StringWriter writer = new StringWriter();
+        
+        SerializerPool serializerPool = SerializerPool.getInstance();
+        SAXSerializer xmlout = (SAXSerializer) serializerPool.borrowObject(SAXSerializer.class);
+        try {
+        	//setup pipes
+		xmlout.setOutput(writer, props);
 
-The following query:
+		highlighter.setNextInChain(xmlout);
 
-```xquery
-//para[ft:query(., 'mixed')]
+		serializer.setReceiver(highlighter);
+
+		//serialize
+	        serializer.toReceiver(proxy, false, true);
+
+	        //get result
+	        return writer.toString();
+        } finally {
+        	serializerPool.returnObject(xmlout);
+        }
+    }
+
+    private LuceneIndex getLuceneIndex() {
+        return (LuceneIndex) pool.getIndexManager().getIndexById(LuceneIndex.ID);
+    }
 ```
-
-Will return the following results:
-
-    <para><exist:cutoff/>with <hi><exist:match>mixed</exist:match></hi> cont<exist:cutoff/></para>
-
-The Chunk Around Match Highlighter is [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties` and ____ in `conf.xml`.
 
 
 ## Faceted Search Java & XQuery Functions
