@@ -14,10 +14,7 @@ This page was started to allow community contributions of documentation for thes
 
 Metas Storage refers to a feature called Metadata Storage. Metadata Storage consists of two extensions, `metadata-interface` and `metadata-sleepycat`. 
 
-The purpose of the Metadata Storage extension is to allow arbitrary metadata to be attached to documents stored in the database. Without this extension, eXist only stores limited metadata about documents: parent collection name, document name, date created, date modified, owner, and permissions. The Metadata Storage extension allows the following items to be stored:
-
-- ____
-- ____
+The purpose of the Metadata Storage extension is to allow arbitrary metadata to be attached to documents stored in the database. Without this extension, eXist only stores limited metadata about documents: parent collection name, document name, date created, date modified, owner, and permissions. The Metadata Storage extension allows other kinds of metadata to be stored and associated with a document, rather than stored in the document itself or in a parallel metadata collection in the database (with all of the complexities of managing updates to the document and its metadata). For example, a publishing application may need to track the status of documents as they move through a publishing pipeline; browsing and querying the entire collection of documents by their status allows users to view documents as they move from draft to needs-review, reviewed, cleared, and finally published. 
 
 The latest features added to Metadata Storage are:
 
@@ -25,20 +22,26 @@ The latest features added to Metadata Storage are:
 
 It is [ ] enabled by default [ ] enabled by setting `include.feature.metadata` to `true` and `include.feature.metadata.sleepycat` to `true` in `extensions/build.properties` and ____ in `conf.xml`.
 
+### How to create a field for Metadata Storage
+
+- ____
+- ____
+
+### Sample query to retrieve documents by metadata value
+
+```xquery
+(: insert query here, including explicit import module expression for metadata module :)
+```
+
 
 ## Lucene & NGram Configuration Java API
 
 eXist-db uses Lucene for its full text index and new range indexes, and currently uses Lucene 4.4 (as of [#45]( https://github.com/eXist-db/exist/pull/45).  eXist-db uses its own NGram index implementation.
 
-Until now, eXist-db has lacked the following abilities for configuring Lucene & NGram indexes via Java API:
+Until now, eXist-db has lacked the following abilities for configuring Lucene & NGram indexes via Java API, which this commit now adds:
 
 - ______
 - ______
-
-Now, with this commit, eXist-db has the following abilities:
-
-- _____
-- _____
 
 The Lucene & NGram Configuration Java API is [ ] enabled by default [ ] enabled by setting _____ in `extensions/local.build.properties`, _____ in `extensions/indexes/local.build.properties`, and _____ in `conf.xml`.
 
@@ -47,12 +50,10 @@ These APIs are [ ] documented in Java docs and understandable to a Java develope
 
 ## Chunk Around Match Highlighter
 
-Until now, eXist-db's match highlighting has had the following problems:
+Until now, eXist-db's match highlighting has had the following problems, fixed by this commit:
 
 - _____
 - _____
-
-This commit fixes these problems.  
 
 The Chunk Around Match Highlighter is [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties` and ____ in `conf.xml`.
 
@@ -83,7 +84,7 @@ ft:facet-search("/db", "cat1:(p* OR d*) cat2:something", 1000, fn:false(), (<cou
 The faceted search Java & XQuery functions are [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties`, _____ in `extensions/indexes/local.build.properties`, and _____ in `conf.xml`.
 
 
-## Bugfixes
+## Other Bugfixes
 
 The following notable bug fixes are included:
 
