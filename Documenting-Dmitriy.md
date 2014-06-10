@@ -10,6 +10,8 @@ On June 9, 2014, @shabanovd submitted [pull request #232](https://github.com/eXi
 
 This page was started to allow community contributions of documentation for these features. @shabanovd and @caseydawsonjordan have kindly offered to help.  
 
+CAVEAT: This document should be considered a draft and may contain incorrect information; once completed and verified, it will be added to the eXist-db documentation.
+
 ## Latest Metas Storage
 
 Metas Storage refers to a feature called Metadata Storage. Metadata Storage consists of two extensions, `metadata-interface` and `metadata-sleepycat`. 
