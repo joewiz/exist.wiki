@@ -8,7 +8,7 @@ On June 9, 2014, @shabanovd submitted [pull request #232](https://github.com/eXi
 > 4. facet search java & xquery functions;
 > 5. bugfixes.
 
-This page was started to allow community contributions of documentation for these features. @shabanovd and @caseydawsonjordan have kindly offered to help.
+This page was started to allow community contributions of documentation for these features. @shabanovd and @caseydawsonjordan have kindly offered to help.  
 
 ## Latest Metas Storage
 
@@ -54,6 +54,37 @@ Until now, eXist-db's match highlighting has had the following problems, fixed b
 
 - _____
 - _____
+
+### Example
+
+Given the following document:
+
+    <root> 
+        <para>some paragraph with <hi>mixed</hi> content.</para> 
+        <para>another paragraph with <note><hi>nested</hi> inner</note> elements.</para> 
+        <para>a third paragraph with <term>term</term>.</para> 
+        <para>double match double match</para> 
+    </root>
+
+And the following index definition:
+
+    <collection xmlns="http://exist-db.org/collection-config/1.0"> 
+        <index> 
+            <fulltext default="none"/> 
+            <text qname="para"/> 
+            <text qname="term"/> 
+        </index> 
+    </collection>
+
+The following query:
+
+```xquery
+//para[ft:query(., 'mixed')]
+```
+
+Will return the following results:
+
+    <para><exist:cutoff/>with <hi><exist:match>mixed</exist:match></hi> cont<exist:cutoff/></para>
 
 The Chunk Around Match Highlighter is [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties` and ____ in `conf.xml`.
 
