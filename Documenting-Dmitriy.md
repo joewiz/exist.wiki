@@ -24,17 +24,47 @@ The latest features added to Metadata Storage are:
 
 It is [ ] enabled by default [ ] enabled by setting `include.feature.metadata` to `true` and `include.feature.metadata.sleepycat` to `true` in `extensions/build.properties` and ____ in `conf.xml`.
 
-### How to create a field for Metadata Storage
+### How to create/set a field for Metadata Storage
 
-- ____
-- ____
+```xquery
+md:set-value-by-url("/db/document-or-collection", "key", "value")
+```
+
+return ID for meta [key-value pair]
+
+### How to get a value by key
+
+```xquery
+- md:get-value-by-url("/db/document-or-collection", "key")
+```
+
+return meta's value
 
 ### Sample query to retrieve documents by metadata value
 
 ```xquery
-(: insert query here, including explicit import module expression for metadata module :)
+md:document-by-pair("key", "value")
 ```
 
+return sequence of documents that have give meta
+
+### Delete meta
+
+```xquery
+md:delete($document, "key")
+```
+
+### each resource at metas storage have unique id
+
+to get resource id:
+```xquery 
+md:uuid-by-url("/db/document-or-collection")
+```
+
+to get document by it id
+```xquery 
+md:document-by-uuid("resource-uuid")
+```
 
 ## Lucene & NGram Configuration Java API
 
