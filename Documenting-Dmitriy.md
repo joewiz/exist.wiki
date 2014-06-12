@@ -84,7 +84,7 @@ These APIs are [ ] documented in Java docs and understandable to a Java develope
 
 ## Chunk Around Match Highlighter
 
-eXist-db's match highlighting return
+This feature improves upon eXist-db's current match highlighting functionality.  eXist-db's current match highlighting function returns results like this:
 
     <root>
         <para>some paragraph with <hi><exist:match>mixed</exist:match></hi> content.</para>
@@ -93,10 +93,13 @@ eXist-db's match highlighting return
         <para>double match double match</para>
     </root>
 
-That is cover use case where full document showing. In case when search result show match place(s) only eXist's match highlighting produce too much data. Chunk around match highlighting allow to cutoff and get result like
+This functionality does a good job in use cases where a full document is being shown with match highlights. But in the case when the focus is just on displaying the matches and their surroundings, eXist's current match highlighting produces too much data. The KWIC module (kwic.xql) library that ships with eXist mitigates this, but it becomes slow as the number of results grows. Chunk around match highlighting allows efficient chunking up of results, with the cutoffs clearly marked:
 
     <para><exist:cutoff/>with <hi><exist:match>mixed</exist:match></hi> cont<exist:cutoff/></para>
 
+### How to use it
+
+The chunk around match highlighter is only accessible from Java right now. For @shabanovd's original project, there wasn't a need for an XQuery function. Adding an XQuery function will require some way to configure what highlighter to use.
 
 ### Example
 
