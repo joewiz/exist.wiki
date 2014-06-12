@@ -18,19 +18,21 @@ Metas Storage refers to a feature called Metadata Storage. Metadata Storage cons
 
 The purpose of the Metadata Storage extension is to allow arbitrary metadata to be attached to documents stored in the database. Without this extension, eXist only stores limited metadata about documents: parent collection name, document name, date created, date modified, owner, and permissions. The Metadata Storage extension allows other kinds of metadata to be stored and associated with a document, rather than stored in the document itself or in a parallel metadata collection in the database (with all of the complexities of managing updates to the document and its metadata). For example, a publishing application may need to track the status of documents as they move through a publishing pipeline; browsing and querying the entire collection of documents by their status allows users to view documents as they move from draft to needs-review, reviewed, cleared, and finally published. 
 
-The latest features added to Metadata Storage are:
+Metadata Storage has been available in eXist for some time. The feature added to Metadata Storage in this pull request is the use of Lucene as the index for storing metadata.
 
-- Use Lucene as the index for storing metadata
+### How to use Metadata Storage
 
-It is [ ] enabled by default [ ] enabled by setting `include.feature.metadata` to `true` and `include.feature.metadata.sleepycat` to `true` in `extensions/build.properties` and ____ in `conf.xml`.
+Metadata Storage is enabled by setting two properties, `include.feature.metadata` and `include.feature.metadata.sleepycat`, to `true` in `extensions/build.properties` and rebuilding eXist.  No changes to `conf.xml` are needed.
 
-### How to create/set a field for Metadata Storage
+Note: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
+
+### How to create/set a field with Metadata Storage
 
 ```xquery
 md:set-value-by-url("/db/document-or-collection", "key", "value")
 ```
 
-return ID for meta [key-value pair]
+If the URL provided exists, the function returns an ID for the key-value pair metadata, e.g., `72aaa840-f227-11e3-a2e2-6003088bd9ba`.
 
 ### How to get a value by key
 
@@ -54,9 +56,9 @@ return sequence of documents that have give meta
 md:delete($document, "key")
 ```
 
-### Each resource at metas storage have unique id
+### Each resource in the database has a unique Metadata Storage ID
 
-That id assigned when resource created first time. Id do not change on resource move. This mean that id do not depend on resource location (path).
+Each database resource has a unique Metadata Storage ID assigned when a resource created first time. The ID does not change when resources are moved. This means that IDs are not dependent upon a resource's location (path) in the database.
 
 to get resource's id:
 ```xquery 
