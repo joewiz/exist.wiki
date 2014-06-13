@@ -22,9 +22,15 @@ Metadata Storage has been available in eXist for some time. The feature added to
 
 ### How to use Metadata Storage
 
-Metadata Storage is enabled by setting two properties, `include.feature.metadata` and `include.feature.metadata.sleepycat`, to `true` in `extensions/build.properties` and rebuilding eXist.  No changes to `conf.xml` are needed.
+Metadata Storage is enabled by setting two properties, `include.feature.metadata` and `include.feature.metadata.sleepycat`, to `true` in `extensions/build.properties` and rebuilding eXist.  No changes to `conf.xml` are needed for the module to work, but adding this to the `<modules>` portion of conf.xml doesn't hurt: 
 
-Note: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
+    <module uri="http://exist-db.org/metadata" class="org.exist.storage.md.xquery.MetadataModule" />
+
+**Note**: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
+
+### Function documentation for Metadata Storage
+
+The full function documentation is available at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/metadata>.  **Note:** For some reason, this documentation isn't listed in <http://localhost:8080/exist/apps/fundocs/browse.html?extensions=true>, even after regenerating the documentation at <http://localhost:8080/exist/apps/fundocs/index.html>.
 
 ### How to create/set a field with Metadata Storage
 
@@ -69,6 +75,7 @@ to get document by id
 ```xquery 
 md:document-by-uuid("resource-uuid")
 ```
+
 
 ## Lucene & NGram Configuration Java API
 
