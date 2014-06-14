@@ -28,7 +28,7 @@ Metadata Storage is enabled by setting two properties, `include.feature.metadata
 
 **Note**: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
 
-**Note 2**: For the case when starting the database with an empty database is not possible, the `md:check()` function scans the database and creates IDs and empty metadata sets for each resource found. It can run for a long time and will block the rest of the database while it runs. Stopping the database while it runs will leave the database in an inconsistent state. `md:check()` currently has no function documentation. Function documentation should be added.
+**Note 2**: For the case when starting the database with an empty database is not possible, the `md:check()` function scans the database and creates IDs and empty metadata sets for each resource found. It can run for a long time and will block the rest of the database while it runs. Stopping the database while it runs will leave the database in an inconsistent state.
 
 ### Function documentation for Metadata Storage
 
@@ -171,8 +171,7 @@ This commit overcomes the shortcomings mentioned in these articles: speed, flexi
 
 ### How to create a faceted index definition
 
-- ____
-- ____
+It index all metadata storage key-value pair and eXist's metadata: eXist:file-name, eXist:file-path, eXist:owner, eXist:meta-type, eXist:created, eXist:last-modified. Also create category path for eXist:file-path (resource url), eXist:meta-type (value similar to "eXist:meta-type/"+mimeType).
 
 ### Function definitions
 
