@@ -198,6 +198,7 @@ ft:facet-search("/db", "cat1:(p* OR d*) key:value", 1000, fn:false(), (<count nu
 
 return
 
+```xml
 <results>
     <search uri="resource-url" score="score-value">
         ... (top node with matches here)
@@ -210,6 +211,7 @@ return
         ...
     </facet-result>
 </results>
+```
 
 ## Other Bugfixes
 
