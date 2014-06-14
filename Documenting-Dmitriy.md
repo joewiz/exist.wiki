@@ -28,9 +28,13 @@ Metadata Storage is enabled by setting two properties, `include.feature.metadata
 
 **Note**: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
 
+**Note 2**: For the case when starting the database with an empty database is not possible, the `md:check()` function scans the database and creates IDs and empty metadata sets for each resource found. It can run for a long time and will block the rest of the database while it runs. Stopping the database while it runs will leave the database in an inconsistent state. `md:check()` currently has no function documentation. Function documentation should be added.
+
 ### Function documentation for Metadata Storage
 
-The full function documentation is available at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/metadata>.  **Note:** For some reason, this documentation isn't listed in <http://localhost:8080/exist/apps/fundocs/browse.html?extensions=true>, even after regenerating the documentation at <http://localhost:8080/exist/apps/fundocs/index.html>.
+The full function documentation is available at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/metadata>.  For the purposes of review during this documentation phase, [a PDF export of the module's function documentation](../Metadata%20Storage%20-%20XQuery%20Function%20Documentation.pdf) is made available for convenience.
+
+**Note:** For some reason, this documentation doesn't appear automatically in the list of modules in the function documentation app, i.e., <http://localhost:8080/exist/apps/fundocs/browse.html?extensions=true>. Regenerating the documentation doesn't fix this. The only way to see the function documentation is to manually enter the `?uri=http://exist-db.org/metadata` URL parameter.
 
 ### How to create/set a field with Metadata Storage
 
