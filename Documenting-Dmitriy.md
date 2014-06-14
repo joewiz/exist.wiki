@@ -184,16 +184,32 @@ This commit overcomes the shortcomings mentioned in these articles: speed, flexi
 
 The `ft:facet-search()` functions are documented at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/xquery/lucene>. (Until this function's documentation is available on exist-db.org, you can see it on your local development machine if you rebuild eXist-db with Dmitriy's commit and re-generate the function documentation.)
 
+### Search all fields
+
+There is "ALL" virtual field that can be used to query all fields for match.
+
 ### Sample query 
 
 Taken from <http://markmail.org/message/ehowlbawledsfiv3>:
 
 ```xquery
-ft:facet-search("/db", "cat1:(p* OR d*) cat2:something", 1000, fn:false(), (<count num="10">cat1</count>), (<sort type="string" reverse="false">cat3</sort>))
+ft:facet-search("/db", "cat1:(p* OR d*) key:value", 1000, fn:false(), (<count num="10">cat1</count>), (<sort type="string" reverse="false">cat3</sort>))
 ```
 
-The faceted search Java & XQuery functions are [ ] enabled by default [ ] enabled by setting _____ in `extensions/build.properties`, _____ in `extensions/indexes/local.build.properties`, and _____ in `conf.xml`.
+return
 
+<results>
+    <search uri="resource-url" score="score-value">
+        ... (top node with matches here)
+    </search>
+    <facet-result>
+        <node label="facet-label" value="number-here">
+            <node label="sub-facet-label" value="number-here"/>
+            ...
+        </node>
+        ...
+    </facet-result>
+</results>
 
 ## Other Bugfixes
 
