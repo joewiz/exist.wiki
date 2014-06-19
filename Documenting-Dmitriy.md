@@ -14,21 +14,21 @@ CAVEAT: This document should be considered a draft and may contain incorrect inf
 
 ## Latest Metas Storage
 
-Metas Storage refers to a feature called Metadata Storage. Metadata Storage consists of two extensions, `metadata-interface` and `metadata-sleepycat`. 
+Metas Storage refers to a feature called Resource Metadata. Resource Metadata consists of two extensions, `metadata-interface` and `metadata-sleepycat`. 
 
-The purpose of the Metadata Storage extension is to allow arbitrary metadata to be attached to documents stored in the database. Without this extension, eXist only stores limited metadata about documents: parent collection name, document name, date created, date modified, owner, and permissions. The Metadata Storage extension allows other kinds of metadata to be stored and associated with a document, rather than stored in the document itself or in a parallel metadata collection in the database (with all of the complexities of managing updates to the document and its metadata). For example, a publishing application may need to track the status of documents as they move through a publishing pipeline; browsing and querying the entire collection of documents by their status allows users to view documents as they move from draft to needs-review, reviewed, cleared, and finally published. 
+The purpose of the Resource Metadata extension is to allow arbitrary key-value-style metadata to be attached to resources (namely, XML documents, binary files, and collections) stored in the database. Without this extension, eXist only stores limited metadata about resources: date created, date modified, owner, and permissions. The Resource Metadata extension allows other kinds of metadata to be assigned to a resource. Resource Metadata Items take the form of a key-value pair.
 
-Metadata Storage has been available in eXist for some time. The feature added to Metadata Storage in this pull request is the use of Lucene as the index for storing metadata.
+For example, a publishing application may need to track the status of documents as they move through a publishing pipeline; browsing and querying the entire collection of documents by their status allows users to view documents as they move from draft through the stages of review and publication. The Resource Metadata Item used to track "status" takes the form, "status=draft", "status=needs-review", etc. In contrast to other approaches, such as inserting metadata into the document itself (thereby changing its contents) or storing a metadata document in a metadata-specific collection, this feature offers a simple, light weight solution.
 
-### How to use Metadata Storage
+Resource Metadata has been available in eXist for some time. The feature added to Resource Metadata in this pull request is the use of Lucene as the index for storing and querying metadata.
 
-Metadata Storage is enabled by setting two properties, `include.feature.metadata` and `include.feature.metadata.sleepycat`, to `true` in `extensions/build.properties` and rebuilding eXist.  No changes to `conf.xml` are needed for the module to work, but adding this to the `<modules>` portion of conf.xml doesn't hurt: 
+### How to use Resource Metadata
+
+Resource Metadata is enabled by setting two properties, `include.feature.metadata` and `include.feature.metadata.sleepycat`, to `true` in `extensions/build.properties` and rebuilding eXist.  No changes to `conf.xml` are needed for the module to work, but adding this to the `<modules>` portion of conf.xml doesn't hurt: 
 
     <module uri="http://exist-db.org/metadata" class="org.exist.storage.md.xquery.MetadataModule" />
 
-**Note**: It is recommended to start using Metadata Storage with an empty database, to avoid inconsistency. This is because Metadata Storage assigns IDs to every database resource it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency.
-
-**Note 2**: For the case when starting the database with an empty database is not possible, the `md:check()` function scans the database and creates IDs and empty metadata sets for each resource found. It can run for a long time and will block the rest of the database while it runs. Stopping the database while it runs will leave the database in an inconsistent state.
+**Note**: It is recommended to start using Resource Metadata with an empty database, to avoid inconsistency. This is because Resource Metadata assigns IDs to every resource as it is added to the database. If Metadata Storage is enabled with a database that already contains resources, those resources will not have IDs, and this could lead to inconsistency. However, if, for some reason, it is not possible to start the database with an empty database, the `md:check()` function scans the database and creates a Metadata Resource ID and record for each resource found. **Warning:** This function can run for a long time and will block the rest of the database while it runs. Stopping the database while it runs will leave the database in an inconsistent state.
 
 ### Function documentation for Metadata Storage
 
@@ -39,45 +39,47 @@ The full function documentation is available at <http://localhost:8080/exist/app
 ### How to create/set a field with Metadata Storage
 
 ```xquery
-md:set-value-by-url("/db/document-or-collection", "key", "value")
+md:set-value-by-url("/db/my-resource", "key", "value")
 ```
 
-If the URL provided exists, the function returns an ID for the key-value pair metadata, e.g., `72aaa840-f227-11e3-a2e2-6003088bd9ba`.
+If the resource URL provided in the first parameter exists, the function returns an ID for the key-value pair metadata, e.g., `72aaa840-f227-11e3-a2e2-6003088bd9ba`.
 
-### How to get a value by key
+### How to get a Resource Metadata Item's value by its key
 
 ```xquery
-md:get-value-by-url("/db/document-or-collection", "key")
+md:get-value-by-url("/db/my-resource", "key")
 ```
 
-return meta's value
+returns the Metadata Item's value
 
-### Sample query to retrieve documents by metadata value
+### Sample query to retrieve resources by their Metadata Item's value
 
 ```xquery
 md:document-by-pair("key", "value")
 ```
 
-return sequence of documents that have give meta
+return sequence of resources that have the given Metadata Item key and value pair.
 
-### Delete meta
+### Delete a Resource Metadata Item by its key
 
 ```xquery
-md:delete($document, "key")
+md:delete("/db/my-resource", "key")
 ```
 
-### Each resource in the database has a unique Metadata Storage ID
+### Each resource in the database has a unique Resource Metadata ID
 
-Each database resource has a unique Metadata Storage ID assigned when a resource created first time. The ID does not change when resources are moved. This means that IDs are not dependent upon a resource's location (path) in the database.
+Each database resource has a unique Resource Metadata ID assigned when a resource is stored for the first time. A resource's ID does not change when the resource is moved. This means that IDs are not dependent upon a resource's location (path) in the database.
 
-to get resource's id:
+To get a resource's Resource Metadata ID:
+
 ```xquery 
-md:uuid-by-url("/db/document-or-collection")
+md:uuid-by-url("/db/my-resource")
 ```
 
-to get document by id
+To get a resource by its Resource Metadata ID:
+
 ```xquery 
-md:document-by-uuid("resource-uuid")
+md:document-by-uuid($resource-uuid)
 ```
 
 
@@ -179,7 +181,7 @@ The `ft:facet-search()` functions are documented at <http://localhost:8080/exist
 
 ### Search all fields
 
-There is "ALL" virtual field that can be used to query all fields for match.
+There is an "ALL" virtual field that can be used to query all fields for match. **Note: We need a sample query illustrating this.**
 
 ### Sample query 
 
@@ -205,6 +207,8 @@ return
     </facet-result>
 </results>
 ```
+
+**Note: We need to provide a simple example showing adding and querying facet data.**
 
 ## Other Bugfixes
 
