@@ -179,10 +179,6 @@ It index all metadata storage key-value pair and eXist's metadata: eXist:file-na
 
 The `ft:facet-search()` functions are documented at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/xquery/lucene>. (Until this function's documentation is available on exist-db.org, you can see it on your local development machine if you rebuild eXist-db with Dmitriy's commit and re-generate the function documentation.)
 
-### Search all fields
-
-There is an "ALL" virtual field that can be used to query all fields for match. **Note: We need a sample query illustrating this.**
-
 ### Sample query 
 
 Taken from <http://markmail.org/message/ehowlbawledsfiv3>:
