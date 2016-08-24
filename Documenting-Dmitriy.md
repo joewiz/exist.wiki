@@ -84,11 +84,11 @@ md:document-by-uuid($resource-uuid)
 
 ## Lucene & NGram Configuration Java API
 
-eXist-db uses Lucene for its full text index and new range indexes, and currently uses Lucene 4.4 (as of [#45]( https://github.com/eXist-db/exist/pull/45).  eXist-db uses its own NGram index implementation.
+eXist-db uses Lucene for its full text index and new range indexes, and currently uses Lucene 4.4 (as of [#45]( https://github.com/eXist-db/exist/pull/45)).  eXist-db uses its own NGram index implementation.
 
-Until now, eXist-db has lacked the following abilities for configuring Lucene & NGram indexes via Java API, which this commit now adds. Allow to manipulate Lucene & NGram indexes directly by java.
+Until this commit eXist-db has lacked the ability to configure Lucene & NGram indexes via Java API.
 
-These APIs are documented in Java docs and understandable to a Java developer.
+The API is documented in Java docs and understandable to a Java developer.
 
 ## Chunk Around Match Highlighter
 
