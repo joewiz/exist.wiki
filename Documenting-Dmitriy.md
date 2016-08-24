@@ -34,8 +34,6 @@ Resource Metadata is enabled by setting two properties, `include.feature.metadat
 
 The full function documentation is available at <http://localhost:8080/exist/apps/fundocs/view.html?uri=http://exist-db.org/metadata>.  For the purposes of review during this documentation phase, [a PDF export of the module's function documentation](https://github.com/joewiz/exist/wiki/Metadata%20Storage%20-%20XQuery%20Function%20Documentation.pdf) is made available for convenience.
 
-**Note:** For some reason, this documentation doesn't appear automatically in the list of modules in the function documentation app, i.e., <http://localhost:8080/exist/apps/fundocs/browse.html?extensions=true>. Regenerating the documentation doesn't fix this. The only way to see the function documentation is to manually enter the `?uri=http://exist-db.org/metadata` URL parameter.
-
 ### How to create/set a field with Metadata Storage
 
 ```xquery
