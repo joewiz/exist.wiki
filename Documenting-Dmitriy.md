@@ -56,13 +56,14 @@ returns the Metadata Item's value
 md:document-by-pair("key", "value")
 ```
 
-return sequence of resources that have the given Metadata Item key and value pair.
+returns a sequence of resources that have the given Metadata Item key and value pair.
 
 ### Delete a Resource Metadata Item by its key
 
 ```xquery
 md:delete("/db/my-resource", "key")
 ```
+deletes resources that have the given Metadata Item key and value pair.
 
 ### Each resource in the database has a unique Resource Metadata ID
 
