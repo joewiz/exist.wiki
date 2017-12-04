@@ -112,8 +112,8 @@ The `tools/jetty/etc/standalone/WEB-INF/web.xml` configuration file is used when
 
 The standalone.xml/web.xml document has the following basic structure:
 
-``` 
-                        fixme!/ljo
+```xml
+fixme!/ljo
 
                     
 ```
@@ -147,8 +147,8 @@ The REST servlet provides HTTP/REST-style interactions with the database. It is 
 
 The RestServlet has a number of other parameters that can be set by child elements:
 
-``` 
-                            <servlet>
+```xml
+<servlet>
         <servlet-name>EXistServlet</servlet-name>
         <servlet-class>org.exist.http.servlets.EXistServlet</servlet-class>
       <init-param>
@@ -181,8 +181,8 @@ Any servlet can be configured to run in the Jetty server by adding a 'servlet' e
 
 This element can have any number of `param` element children to set parameters on the servlet. The structure looks like:
 
-``` 
-                            <servlet enabled="yes" context="/myservlet/*" class="com.example.MyServlet">
+```xml
+<servlet enabled="yes" context="/myservlet/*" class="com.example.MyServlet">
       <param name="auth" value="true"  />
       <param name="demo" value="false"  />
  </servlet>
@@ -195,8 +195,8 @@ The forwarding-request settings allow you to map incoming URL requests to specif
 
 The root element maps requests to the root directory of the server (i.e. the "`/`" path) to a specified resource. For example:
 
-``` 
-                            <root destination="/db/admin/admin.xql" />
+```xml
+<root destination="/db/admin/admin.xql" />
                         
 ```
 
@@ -204,8 +204,8 @@ The above element maps requests for the (default) server root to the XQuery reso
 
 The forwardelement, on the other hand, maps the request specified by the `path` attribute to a resource. For example:
 
-``` 
-                            <forward path="/admin" destination="/db/admin/admin.xql"/>
+```xml
+<forward path="/admin" destination="/db/admin/admin.xql"/>
 <forward path="/docs" destination="/db/products/docs.xml"/>
                         
 ```
@@ -314,7 +314,7 @@ java -Dexist.initdb=true -Dexist.home=/home/exist/eXist MyApp
 
 Instead of using the `-Dexist.initdb` property, you can also tell the database driver to create a local database instance during the initialization of the XML:DB database manager. To do this, simply set the create-database property on the created `Database` object to `true` - for example:
 
-``` java
+```java
 Class cl = Class.forName("org.exist.xmldb.DatabaseImpl");
 Database database = (Database) cl.newInstance();
 database.setProperty("create-database", "true");
@@ -325,7 +325,7 @@ When running eXist in embedded mode, you must ensure to properly shut down the d
 
 There is a special XML:DB service, `DatabaseInstanceManager`, which contains a single method: shutdown. To properly shut down the database instance, retrieve the service from the `/db-collection` and call shutdown(). For example:
 
-``` java
+```java
 DatabaseInstanceManager 
 manager = (DatabaseInstanceManager) 
     collection.getService("DatabaseInstanceManager", "1.0"); 
@@ -334,7 +334,7 @@ manager.shutdown();
 
 To summarize, a minimal working class with a single static main to start/stop the db may look like this:
 
-``` java
+```java
 import org.xmldb.api.DatabaseManager;
 import org.xmldb.api.base.Collection;
 import org.xmldb.api.base.Database;

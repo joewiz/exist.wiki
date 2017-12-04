@@ -30,8 +30,7 @@ The *fulltext index* is defined by the fulltext element - along with include, ex
 
 However, you can create explicit indexes on a qname using the create element. This is the recommended approach. In fact, as the full text index is currently being redesigned, we are not sure if we will keep the current default full text indexing in its current state. A fulltext configuration which only uses create elements is shown below:
 
-``` 
-                    
+```xml
 <fulltext default="none" attributes="false">
       <!-- Full text indexes -->
       <create qname="author"/>
@@ -45,8 +44,8 @@ With this example, the full text default attribute is set to "none", which disab
 
 The first child element creates a standard full text index on all author elements, identified by their *qname*. The second one puts an index on title, but adds an option `content="mixed"`. This parameter causes the indexer to watch out for mixed-content nodes. For example, if your source XML contains markup like:
 
-``` 
-                    <p>Some <span>un</span><span>even</span> amount.</p>
+```xml
+<p>Some <span>un</span><span>even</span> amount.</p>
                 
 ```
 
@@ -54,8 +53,8 @@ You may want to treat "uneven" as a single word so you can query for p |= "uneve
 
 On the other hand, if you have
 
-``` 
-                    <date><year>1183</year><month>March</month><date>
+```xml
+<date><year>1183</year><month>March</month><date>
                 
 ```
 

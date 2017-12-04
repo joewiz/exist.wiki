@@ -61,11 +61,11 @@ Inserts the content sequence specified in expr into the element node passed via 
 
 <!-- end list -->
 
-``` xquery
+```xquery
 update insert <email type="office">andrew@gmail.com</email> into //address[fname="Andrew"]
 ```
 
-``` xquery
+```xquery
 update insert attribute type {'permanent'} into //address[fname="Andrew"]
 ```
 
@@ -75,7 +75,7 @@ update replace expr with exprSingle
 
 Replaces the nodes returned by expr with the nodes in exprSingle. expr may evaluate to a single element, attribute or text node. If it is an element, exprSingle should contain a single element node as well. If it is an attribute or text node, the value of the attribute or the text node is set to the concatenated string values of all nodes in exprSingle. expr cannot be the root element of a document.
 
-``` xquery
+```xquery
 update replace //fname[. = "Andrew"] with <fname>Andy</fname>
 ```
 
@@ -85,7 +85,7 @@ update value expr with exprSingle
 
 Updates the content of all nodes in expr with the items in exprSingle. If expr is an attribute or text node, its value will be set to the concatenated string value of all items in exprSingle.
 
-``` xquery
+```xquery
 update value //fname[. = "Andrew"] with 'Andy'
 ```
 
@@ -95,7 +95,7 @@ update delete expr
 
 Removes all nodes in expr from their document. expr cannot be the root element of a document.
 
-``` xquery
+```xquery
 for $city in //address/city 
 return
     update delete $city
@@ -107,7 +107,7 @@ update rename expr as exprSingle
 
 Renames the nodes in expr using the string value of the first item in exprSingle as the new name of the node. expr should evaluate to a set of elements or attributes. expr cannot be the root element of a document.
 
-``` xquery
+```xquery
 for $city in //address/city 
 return
     update rename $city as 'locale'

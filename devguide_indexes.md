@@ -26,7 +26,7 @@ Since around SVN revision 6000, spring 2007, i.e. *after* the 1.1 release, eXist
   - Spatial index  
     A spatial index will store some of the geometric characteristics of [Geography Markup Language](http://www.opengeospatial.org/standards/gml) geometries (currently only tested with GML version 2.1.2).
     
-    ``` 
+    ```xml
                                         
                   <gml:Polygon xmlns:gml = 'http://www.opengis.net/gml' srsName='osgb:BNG'>
                     <gml:outerBoundaryIs>
@@ -64,14 +64,12 @@ public IndexManager(BrokerPool pool, Configuration config)
 
 This constructor keeps track of the `BrokerPool` that has created the instance and receives the database's configuration object, usually defined in an XML file called `conf.xml`. This new entry is expected in the configuration file :
 
-``` 
-                        
-    <modules>
+```xml
+<modules>
     <module id="ngram-index" class="org.exist.indexing.ngram.NGramIndex" file="ngram.dbx" n="3"/>            
     <module id="spatial-index" class="org.exist.indexing.spatial.GMLHSQLIndex" connectionTimeout="100000" flushAfter="300" />                     
-    </modules>
-    
-                    
+</modules>
+
 ```
 
 ... which defines 2 indexes, backed-up by their specific classes (class attribute ; these classes implement the `org.exist.indexing.Index` interface as will be seen below), eventually assigns them a human-readable (writable even) identifier and passes them custom parameters which are implementation-dependant. Then, it configures (by calling their configure() method), opens (by calling their open() method) and keeps track of each of them.
@@ -410,7 +408,7 @@ Well, in fact we will start by writing an abstract implementation first. As said
 
 Let's start with this :
 
-``` 
+```java
     package org.exist.indexing.spatial;         
     
     public abstract class AbstractGMLJDBCIndex extends AbstractIndex {
@@ -421,14 +419,13 @@ Let's start with this :
     protected Connection conn = null;
     
     }
-    
 ```
 
 ... where we define an abstract class that extends `org.exist.indexing.AbstractIndex` and thus implements `org.exist.indexing.Index`. We also define a few members like `ID` that will be returned by the unoverriden getIndexId() from `org.exist.indexing.AbstractIndex`, a `Logger`, a `java.util.HashMap` that will be a "pool" of `IndexWorker`s (one for each `org.exist.storage.DBBroker`) and a `java.sql.Connection` that will handle the database operations at the index level.
 
 Let' now introduce this general purpose interface :
 
-``` 
+```java
     public interface SpatialOperator { 
       public static int UNKNOWN = -1;
       public static int EQUALS = 1;
@@ -440,15 +437,13 @@ Let' now introduce this general purpose interface :
       public static int CONTAINS = 7;
       public static int OVERLAPS = 8;
     }           
-    
 ```
 
 ... that defines the spatial operators that will be used by spatial queries (what would be worth a spatial index that doesn't support spatial queries?). For more information about the semantics, see the [JTS documentation](http://www.vividsolutions.com/jts/bin/JTS%20Technical%20Specs.pdf) (chapter 11). We will use this wonderful library everytime a spatial computation is required. So does the Geotools project by the way.
 
 Here are a few concrete methods that should be usable by any JDBC-enabled database:
 
-``` 
-          
+```java
     public AbstractGMLJDBCIndex() {     
     }  
     
@@ -494,7 +489,6 @@ Here are a few concrete methods that should be usable by any JDBC-enabled databa
     public boolean checkIndex(DBBroker broker) {
       return getWorker(broker).checkIndex(broker);
     } 
-    
 ```
 
 First, an empty constructor, not even necessary since the `Index` is created through the newInstance() method of its interface (see above).
@@ -513,8 +507,7 @@ checkIndex() will delegate the task to the `broker`'s `IndexWorker`.
 
 The remaining methods are DB-dependant and thus abstract :
 
-``` 
-             
+```java
     public abstract IndexWorker getWorker(DBBroker broker);
     protected abstract void checkDatabase() throws ClassNotFoundException, SQLException;
     protected abstract void shutdownDatabase() throws DBException;
@@ -522,13 +515,11 @@ The remaining methods are DB-dependant and thus abstract :
     protected abstract void removeIndexContent() throws DBException;
     protected abstract Connection acquireConnection(DBBroker broker) throws SQLException;   
     protected abstract void releaseConnection(DBBroker broker) throws SQLException;         
-    
 ```
 
 Let's see now how a HSQL-dependant implementation would be going by describing the concrete class :
 
-``` 
-             
+```java
     package org.exist.indexing.spatial;
 
     public class GMLHSQLIndex extends AbstractGMLJDBCIndex {
@@ -543,7 +534,6 @@ Let's see now how a HSQL-dependant implementation would be going by describing t
       } 
     
     }
-    
 ```
 
 Of course, we extend `org.exist.indexing.spatial.AbstractGMLJDBCIndex`, then a few members are defined : a `Logger`, a file prefix (which will be required by the files required by HSQLDB storage, namely `spatial_index.lck`, `spatial_index.log`, `spatial_index.script` and `spatial_index.properties`), then a table name in which the spatial index data will be stored, then a variable that will hold the `org.exist.storage.DBBroker` that currently holds a connection to the DB (we could have used an `IndexWorker` here, given their 1:1 relationship). The problem is that we run HSQLDB in embedded mode and that only one connection is available at a given time.
@@ -556,8 +546,7 @@ As we can see, we have an empty constructor again.
 
 The next method calls its ancestor's configure() method and just retains the content of the connectionTimeout attribute as defined in the configuration file.
 
-``` 
-             
+```java
     public void configure(BrokerPool pool, String dataDir, Element config) 
       throws DatabaseConfigurationException {
       super.configure(pool, dataDir, config);
@@ -570,13 +559,11 @@ The next method calls its ancestor's configure() method and just retains the con
         }
       }     
     }
-    
 ```
 
 The next method is also quite straightforward :
 
-``` 
-             
+```java
     public IndexWorker getWorker(DBBroker broker) {
       GMLHSQLIndexWorker worker = (GMLHSQLIndexWorker)workers.get(broker);
       if (worker == null) {
@@ -585,15 +572,13 @@ The next method is also quite straightforward :
       }
       return worker;
     }   
-    
 ```
 
 It picks an `IndexWorker` (more precisely a `org.exist.indexing.spatial.GMLHSQLIndexWorker` that will be described below) for the given `broker` from the "pool". If needed, namely the first time the method is called with with parameter, it creates one. Notice that this `IndexWorker` is DB-dependant. It will be described below.
 
 Then come a few general-purpose methods:
 
-``` 
-             
+```java
     protected void checkDatabase() 
       throws ClassNotFoundException, SQLException { 
       Class.forName("org.hsqldb.jdbcDriver");       
@@ -649,7 +634,6 @@ Then come a few general-purpose methods:
         throw new DBException(e.getMessage()); 
       }
     }       
-    
 ```
 
 checkDatabase() just checks that we have a suitable driver in the CLASSPATH. We don't want to open the database right now. It costs too much.
@@ -666,8 +650,7 @@ The 2 next methods are totally JDBC-specific and, given the way they are impleme
 
 However, since most JDBC databases are able to work in a concurrential context, it would then be better to never call these `Index`-level methods from the `IndexWorker`s and let each `IndexWorker` handle its connection to the underlying DB.
 
-``` 
-             
+```java
     protected Connection acquireConnection(DBBroker broker)
       throws SQLException {
       synchronized (this) { 
@@ -711,7 +694,6 @@ However, since most JDBC databases are able to work in a concurrential context, 
         throw new SQLException("Attempted to release a connection that wasn't acquired");
       connectionOwner = null;
     }           
-    
 ```
 
 acquireConnection() acquires an *exclusive* JDBC `Connection` to the storage engine for an `IndexWorker` (or a `org.exist.storage.DBBroker`, which roughly means the same thing). This is where a `Connection` is created if necessary (see below) and makes the first connection's performance cost due only when needed.
@@ -720,8 +702,7 @@ releaseConnection() marks the connection as being unused. It will thus become av
 
 The last method concentrates the index-level DB-dependant code in just one place (removeIndexContent() is relatively DB-independant).
 
-``` 
-             
+```java
     private void initializeConnection()
       throws SQLException {
       System.setProperty("hsqldb.cache_scale", "11");
@@ -763,7 +744,6 @@ The last method concentrates the index-level DB-dependant code in just one place
         rs.close();                 
       }        
     }           
-    
 ```
 
 This method opens a `Connection` and, if it is a new one (*the* new one since we only have one), checks that we have a SQL table for the spatial data. If not, i.e. if the spatial index doesn't exist yet, a table is created with the following structure :
@@ -836,8 +816,7 @@ Just like for `org.exist.indexing.spatial.AbstractGMLJDBCIndex`, we will start t
 
 Let's start by a few members and a few general-purpose public methods :
 
-``` 
- 
+```java
       package org.exist.indexing.spatial;
       
       public abstract class AbstractGMLJDBCIndexWorker implements IndexWorker {
@@ -891,7 +870,6 @@ Let's start by a few members and a few general-purpose public methods :
         }
       
       }         
-      
 ```
 
 Of course, `org.exist.indexing.spatial.AbstractGMLJDBCIndexWorker` implements `org.exist.indexing.IndexWorker`.
@@ -900,14 +878,12 @@ Of course, `org.exist.indexing.spatial.AbstractGMLJDBCIndexWorker` implements `o
 
 `INDEX_ELEMENT` is the configuration's element name which is accurate for our `Index` configuration. To configure a collection in order to index its GML data, define such a configuration :
 
-``` 
-             
-      <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
         <index>
           <gml flushAfter="200"/>
         </index>
       </collection>     
-      
 ```
 
 Got the gml element? We will shortly see how this information is able to configure our `IndexWorker`.
@@ -948,8 +924,7 @@ No need to comment the methods, expect maybe getIndexId() that will return the *
 
 The next method is a bit specific :
 
-``` 
-             
+```java
       public Object configure(IndexController controller, NodeList configNodes, Map namespaces) 
         throws DatabaseConfigurationException {
     this.controller = controller;
@@ -964,13 +939,11 @@ The next method is a bit specific :
         }
     return map;
       } 
-      
 ```
 
 It is only interested in the gml element of the configuration. If it finds one, it creates a `org.exist.indexing.spatial.GMLIndexConfig` instance wich is a very simple class :
 
-``` 
-             
+```java
       package org.exist.indexing.spatial;
 
       public class GMLIndexConfig {
@@ -996,15 +969,13 @@ It is only interested in the gml element of the configuration. If it finds one, 
       return flushAfter;
         }
       }         
-      
 ```
 
 ... that retains the configuration attribute and provides a getter for it.
 
 This configuration object is saved in a Map with the `Index` ID and will be available as shown in the next method :
 
-``` 
-             
+```java
       public void setDocument(DocumentImpl document) {  
         isDocumentGMLAware = false;
     documentDeleted= false;
@@ -1027,7 +998,6 @@ This configuration object is saved in a Map with the `Index` ID and will be avai
       currentMode = StreamListener.UNKNOWN;         
         }
       }         
-      
 ```
 
 The objective is to determine if `document` should be indexed by the spatial `Index`.
@@ -1036,8 +1006,7 @@ For this, we look up its collection configuration and try to find a "custom" ind
 
 The next methods don't require any particular comment :
 
-``` 
-     
+```java
       public void setDocument(DocumentImpl doc, int mode) {
         setDocument(doc);
     setMode(mode);
@@ -1050,37 +1019,31 @@ The next methods don't require any particular comment :
       public int getMode() {
         return currentMode;
       }             
-      
 ```
 
 The next method is somehow tricky :
 
-``` 
-             
+```java
       public StreamListener getListener() {      
         if (currentDoc == null || currentMode == StreamListener.REMOVE_ALL_NODES)
       return null;
     return gmlStreamListener;
       }         
-      
 ```
 
 It doesn't return any `StreamListener` in the `StreamListner.REMOVE_ALL_NODES`. It would be totally unnecessary to listen at every node whereas a JDBC database will be able to delete all the document's nodes in one single statement.
 
 The next method is a place holder that needs more thinking. How to highlight a geometric information smartly?
 
-``` 
-             
+```java
       public MatchListener getMatchListener(NodeProxy proxy) {
         return null;
       }         
-      
 ```
 
 The next method computes the reindexing root. We will go bottom-up form the not to be modified until the top-most element in the GML namespace. Indeed, GML allows "nested" or "multi" geometries. If a single part of such `Geometry` is modified, the whole geometry has to be recomputed.
 
-``` 
-             
+```java
       public StoredNode getReindexRoot(StoredNode node, NodePath path, boolean includeSelf) {
         if (!isDocumentGMLAware)
       //Not concerned
@@ -1094,13 +1057,11 @@ The next method computes the reindexing root. We will go bottom-up form the not 
         }
     return topMost;     
       }             
-      
 ```
 
 The next method delegates the write operations :
 
-``` 
-             
+```java
       public void flush() {
         if (!isDocumentGMLAware)
       //Not concerned
@@ -1143,15 +1104,13 @@ The next method delegates the write operations :
       }             
     }
       } 
-      
 ```
 
 Even though its code looks thick, it proves to be a good way to acquire (then release) a `Connection` whatever the way it is provided by the `IndexWorker` (see above for these aspects, concurrency in particular). It then delegates the write operations to dedicated methods, which do not have to care about the `Connection`. Write operations are embedded in a transaction. Should an exception occur, it would be logged and swallowed: eXist doesn't like exceptions when it flushes its data.
 
 The next method delegates node storage:
 
-``` 
-             
+```java
       private void saveDocumentNodes(Connection conn) throws SQLException {
         if (geometries.size() == 0)
       return;  
@@ -1172,15 +1131,13 @@ The next method delegates node storage:
       geometries.clear();
     }
       }         
-      
 ```
 
 It will call saveGeometryNode() (see below) passing a container inner class that will not be described given its simplicity.
 
 The next two methods are built with the same design. The first one destroys the index entry for the currently processed node and the second one removes the index entries for the whole document.
 
-``` 
-             
+```java
       private void dropDocumentNode(Connection conn)
         throws SQLException {       
     if (currentNodeId == null)
@@ -1206,13 +1163,11 @@ The next two methods are built with the same design. The first one destroys the 
     if (LOG.isDebugEnabled())
       LOG.debug("Dropped " + nodeCount + " nodes from GML index");
       } 
-      
 ```
 
 The next method is a mix of the designs described above. It also previously makes a check:
 
-``` 
- 
+```java
       public void removeCollection(Collection collection, DBBroker broker) {
         boolean isCollectionGMLAware = false;
     IndexSpec idxConf = collection.getIndexConfiguration(broker);
@@ -1244,14 +1199,13 @@ The next method is a mix of the designs described above. It also previously make
       }         
     }
       }                         
-      
 ```
 
 Indeed, we have to check if the collection is indexable by the `Index` before trying to delete its index entries.
 
 The next methods are built on the same design (`Collection` and exception management) and will thus not be described.
 
-``` 
+```java
       public NodeSet search(DBBroker broker, NodeSet contextSet, Geometry EPSG4326_geometry, int spatialOp)
         ...     
       }
@@ -1273,13 +1227,11 @@ The next methods are built on the same design (`Collection` and exception manage
       throws  SpatialIndexException {
         ...
       }         
-      
 ```
 
 ... because all these methods delegate to the following abstract methods that will have to be implemented by the DB-dependant concrete classes :
 
-``` 
-     
+```java
       protected abstract boolean saveGeometryNode(Geometry geometry, String srsName, DocumentImpl doc, NodeId nodeId, Connection conn)
         throws SQLException;
 
@@ -1316,14 +1268,11 @@ The next methods are built on the same design (`Collection` and exception manage
 
       protected abstract boolean checkIndex(DBBroker broker, Connection conn)
         throws SQLException, SpatialIndexException;  
-      
-      
 ```
 
 Let's have a look however at this method that doesn't need a DB-dependant implementation :
 
-``` 
- 
+```java
       public Occurrences[] scanIndex(DocumentSet docs) {        
         Map occurences = new TreeMap();
     Connection conn = null;
@@ -1371,15 +1320,13 @@ Let's have a look however at this method that doesn't need a DB-dependant implem
     occurences.values().toArray(result);
     return result;
       }                     
-      
 ```
 
 Same design (`Collection` and exception management, delegation mechanism). We probably will add more like this in the future.
 
 The following methods are utility methods to stream `Geometry` instances to XML and vice-versa.
 
-``` 
-             
+```java
       public Geometry streamNodeToGeometry(XQueryContext context, NodeValue node)
         throws SpatialIndexException {
     try {
@@ -1421,15 +1368,13 @@ The following methods are utility methods to stream `Geometry` instances to XML 
       throw new SpatialIndexException(e);   
     }
       }         
-      
 ```
 
 The first one uses a `org.geotools.gml.GMLFilterDocument` (see below) and the second one uses a `org.geotools.gml.producer.GeometryTransformer` which needs some polishing because, despite it is called a transformer, it doesn't cope easily with a `Handler` and returns a... `String` \! See [GEOT-1315](http://codehaus01a.managed.contegix.com/browse/GEOT-1315).
 
 The last method is also a utility method :
 
-``` 
- 
+```java
       public Geometry transformGeometry(Geometry geometry, String sourceCRS, String targetCRS)
         throws SpatialIndexException {
     if ("osgb:BNG".equalsIgnoreCase(sourceCRS.trim()))
@@ -1465,15 +1410,13 @@ The last method is also a utility method :
       throw new SpatialIndexException(e);
         }
       }                 
-      
 ```
 
 It implements a workaround for our test file SRS which isn't yet known by Geotools libraries (see [GEOT-1307](http://codehaus01a.managed.contegix.com/browse/GEOT-1307)), then it tries to get the transformation from our cache. If it doesn't succeed, it tries to find one in the libraries that are in the CLASSPATH. Should those libraries lack the Bursa-Wolf parameters, it will make another attempt in lenient mode, which will induce a loss of accuracy. Then, it transforms the `Geometry` from its `sourceCRS` to the required `targetCRS`.
 
 Now, let's study how the abstract methods are implement by the HSQLDB-dependant class :
 
-``` 
- 
+```java
       package org.exist.indexing.spatial;
 
       public class GMLHSQLIndexWorker extends AbstractGMLJDBCIndexWorker {
@@ -1484,15 +1427,13 @@ Now, let's study how the abstract methods are implement by the HSQLDB-dependant 
       super(index, broker);
     }
       }                     
-      
 ```
 
 The only noticeable point is that we indeed extend our `org.exist.indexing.spatial.AbstractGMLJDBCIndexWorker`
 
 Now, this method will do something more interesting, store the `Geometry` associated to a node :
 
-``` 
-             
+```java
       protected boolean saveGeometryNode(Geometry geometry, String srsName, DocumentImpl doc, NodeId nodeId, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement("INSERT INTO " + GMLHSQLIndex.TABLE_NAME + "(" +
@@ -1582,15 +1523,13 @@ Now, this method will do something more interesting, store the `Geometry` associ
     geometry = null;
     }       
       }         
-      
 ```
 
 The generated SQL statement should be straightforward. We make a heavy use of the methods provided by `com.vividsolutions.jts.geom.Geometry`, both on the "native" `Geometry` and on its EPSG:4326 transformation. Would could probably store other properties here (like, e.g. the geometry's boundary). Other `IndexWorker`s, especially those accessing a spatially-enabled DBMS, might prefer to store fewer properties if they can be computed dynamically at a cheap price.
 
 The next method is even much easier to understand :
 
-``` 
-             
+```java
       protected boolean removeDocumentNode(DocumentImpl doc, NodeId nodeId, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1609,13 +1548,11 @@ The next method is even much easier to understand :
         ps.close();
         }
       }
-      
 ```
 
 ... and this one even more :
 
-``` 
-             
+```java
       protected int removeDocument(DocumentImpl doc, Connection conn)
         throws SQLException {       
     PreparedStatement ps = conn.prepareStatement(
@@ -1629,13 +1566,11 @@ The next method is even much easier to understand :
         ps.close();
     }
       }             
-      
 ```
 
 This one however, is a little bit trickier :
 
-``` 
-     
+```java
       protected int removeCollection(Collection collection, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1650,15 +1585,13 @@ This one however, is a little bit trickier :
       ps.close();
     }
       } 
-      
 ```
 
 ... maybe because it makes use of a SQL function to filter the right documents ?
 
 The two next methods are straightforward, now that we have explained that `Connection`s had to be requested from the `Index` to avoid concurrency problems on an embedded HSQLDB instance.
 
-``` 
- 
+```java
       protected Connection acquireConnection()
         throws SQLException {   
     return index.acquireConnection(this.broker);
@@ -1668,13 +1601,11 @@ The two next methods are straightforward, now that we have explained that `Conne
         throws SQLException {   
     index.releaseConnection(this.broker);
       }
-      
 ```
 
 The next method is much more interesting. This is where is the core of the spatial index is:
 
-``` 
-             
+```java
       protected NodeSet search(DBBroker broker, NodeSet contextSet, Geometry EPSG4326_geometry, int spatialOp, Connection conn)
         throws SQLException {
     String extraSelection = null;
@@ -1808,15 +1739,13 @@ The next method is much more interesting. This is where is the core of the spati
         ps.close();             
         }
       }     
-      
 ```
 
 The trick is to filter the geometries on (fast) BBox operations first (intersecting geometries have BBox intersecting as well) which is possible in every case but for the Spatial.DISJOINT operator. For the latter case, we will have to fetch the BBox coordinates in order to apply a further filtering. Then, we examine the results and filter out the documents that are not in the `contextSet`. Spatial.DISJOINT filtering is then applied to avoid the next step in case the BBoxes are themselves disjoint. Only then, we perform the costly operations, namely `Geometry` deserialization from the DB then performing spatial operations on it. Matching nodes are then returned.
 
 The next method is quite straightforward:
 
-``` 
-     
+```java
       protected Map getGeometriesForDocument(DocumentImpl doc, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1846,14 +1775,13 @@ The next method is quite straightforward:
         ps.close();
     }
       }
-      
 ```
 
 Notice that it will return EPSG:4326 `Geometry`ies and that it will rethrow a `com.vividsolutions.jts.io.ParseException` as a `java.sql.SQLException`.
 
 The next method is a bit more restrictive and modular :
 
-``` 
+```java
       protected Geometry getGeometryForNode(DBBroker broker, NodeProxy p, boolean getEPSG4326, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1891,14 +1819,13 @@ The next method is a bit more restrictive and modular :
         ps.close();
         }
       }
-      
 ```
 
 ... because if directly selects the right node and allows to return either the original `Geometry`, either its EPSG:4326 transformation.
 
 The next method is a generalization of the previous one:
 
-``` 
+```java
       protected Geometry[] getGeometriesForNodes(DBBroker broker, NodeSet contextSet, boolean getEPSG4326, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1943,7 +1870,6 @@ The next method is a generalization of the previous one:
         ps.close();
     }
       }
-      
 ```
 
 It queries the whole index for the requested `Geometry`, ignoring the documents that are not in the `contextSet`, and it also ignores the nodes that are not in the `contextSet`. After that the `Geometry` is deserialized.
@@ -1954,8 +1880,7 @@ It queries the whole index for the requested `Geometry`, ignoring the documents 
 
 This is the next method, designed like getGeometryForNode():
 
-``` 
- 
+```java
       protected AtomicValue getGeometricPropertyForNode(DBBroker broker, NodeProxy p, Connection conn, String propertyName)
         throws SQLException, XPathException {
     PreparedStatement ps = conn.prepareStatement(
@@ -1997,15 +1922,13 @@ This is the next method, designed like getGeometryForNode():
         ps.close();
     }
       }
-      
 ```
 
 It directly requests the required property from the DB and returns an appropriate XML atomic value.
 
 The next method is a generalization of the previous one :
 
-``` 
-         
+```java
       protected ValueSequence getGeometricPropertyForNodes(DBBroker broker, NodeSet contextSet, Connection conn, String propertyName)
         throws SQLException, XPathException {
     PreparedStatement ps = conn.prepareStatement(
@@ -2060,7 +1983,6 @@ The next method is a generalization of the previous one :
         ps.close();
         }
       }
-      
 ```
 
 It queries the whole index for the requested property, ignoring the documents that are not in the `contextSet`, and it also ignores the nodes that are not in the `contextSet`. Finally the property mapped to the appropriate XML atomic value is returned.
@@ -2071,8 +1993,7 @@ It queries the whole index for the requested property, ignoring the documents th
 
 The last method is a utility method and we will only show a part of its body:
 
-``` 
-     
+```java
       protected boolean checkIndex(DBBroker broker, Connection conn)
         throws SQLException {
     PreparedStatement ps = conn.prepareStatement(
@@ -2153,7 +2074,6 @@ The last method is a utility method and we will only show a part of its body:
             ps.close(); 
         }
       }
-      
 ```
 
 It deserializes each `Geometry` and checks that its data are consistent with what is stored in the DB.
@@ -2166,8 +2086,7 @@ This will be done using a `org.geotools.gml.GMLFilterDocument` provided by the G
 
 As stated above, our `StreamListener` will be implemented as an inner class of `org.exist.indexing.spatial.AbstractGMLJDBCIndexWorker`. Of course, it will extend `org.exist.indexing.AbstractStreamListener`:
 
-``` 
- 
+```java
       private class GMLStreamListener extends AbstractStreamListener {
       
         Stack srsNamesStack = new Stack();
@@ -2177,7 +2096,6 @@ As stated above, our `StreamListener` will be implemented as an inner class of `
       return AbstractGMLJDBCIndexWorker.this;
     }
       }
-      
 ```
 
 There are only two members. `srsNamesStack` will maintain a (`String`) `java.util.Stack` for the srsName attribute of the elements in the GML namespace (http://www.opengis.net/gml). `null` will be pushed if such an attribute doesn't exist, namely because it isn't accurate.
@@ -2188,8 +2106,7 @@ The getWorker() method should be straightforward.
 
 Let's see how the process is performed:
 
-``` 
-     
+```java
       public void startElement(Txn transaction, ElementImpl element, NodePath path) { 
         if (isDocumentGMLAware) {
       //Release the deferred element if any
@@ -2233,7 +2150,6 @@ Let's see how the process is performed:
         //Forward the event to the next listener 
     super.endElement(transaction, element, path);
       }
-      
 ```
 
 Element deferring occurs only if `currentDoc` is to be indexed of course. If so, an incoming element is deferred but we do not forget to forward the event to the next `StreamListener` in the pipeline.
@@ -2246,8 +2162,7 @@ If we have a deferred element, we will process it (see below) in order to collec
 
 Let's see how the deferred element is processed :
 
-``` 
-             
+```java
       private void processDeferredElement() {  
         //We need to collect the deferred element's attributes in order to feed the SAX handler
     AttributesImpl attList = new AttributesImpl();
@@ -2285,7 +2200,6 @@ Let's see how the deferred element is processed :
       deferredElement = null;                   
     }
       }
-      
 ```
 
 We first need to collect its attributes and that's why it is deferred, because attributes events come *after* the call to startElement(). Elements in the GML namespace that carry an srsName attribute will push its value. If the element is not in the GML namespace or if no srsName attribute exists, `null` is pushed.
@@ -2298,8 +2212,7 @@ When the attributes are collected, we can send a `startElement()` event to the S
 
 Processing of the current element with endElement():
 
-``` 
- 
+```java
       private void processCurrentElement(ElementImpl element) {
         String currentSrsName = (String)srsNamesStack.pop();                
     try {
@@ -2326,7 +2239,6 @@ Processing of the current element with endElement():
       streamedGeometry = null;                      
     }
       }                 
-      
 ```
 
 We first pop a SRS name from the stack. `null` will indicate that the element doesn't have any and thus that it is an element which doesn't carry enough information to build a complete geometry. That doesn't prevent us to forward this element to the SAX handler.
@@ -2335,8 +2247,7 @@ The SAX handler might have been able to build a `Geometry` then. If so, the curr
 
 This is how the `GeometryHandler` looks like. It is also implemented as an inner class of `org.exist.indexing.spatial.AbstractGMLJDBCIndexWorker`
 
-``` 
-             
+```java
       private class GeometryHandler extends XMLFilterImpl implements GMLHandlerJTS {
         public void geometry(Geometry geometry) {
       streamedGeometry = geometry;          
@@ -2347,7 +2258,6 @@ This is how the `GeometryHandler` looks like. It is also implemented as an inner
         LOG.error("Collected null geometry for node: " + currentNodeId + ". Indexing will be skipped");
     }
       }
-      
 ```
 
 Thanks to Geotools SAX parser, it hasn't to be more complicated than setting the `streamedGeometry` "global" member.
@@ -2366,8 +2276,7 @@ The functions signatures are documented together with the functions themselves i
 
 The first functions set we will describe is `org.exist.xquery.modules.spatial.FunSpatialSearch`, which performs searches on the spatial index:
 
-``` 
-             
+```java
       public Sequence eval(Sequence[] args, Sequence contextSequence) throws XPathException {
         Sequence result = null;
     Sequence nodes = args[0];        
@@ -2420,7 +2329,6 @@ The first functions set we will describe is `org.exist.xquery.modules.spatial.Fu
     }
     return result;
       }
-      
 ```
 
 We first build an early result if empty sequences are passed to the function.
@@ -2435,8 +2343,7 @@ Then we search for the geometry in the index after having determined the spatial
 
 The second functions set is `org.exist.xquery.modules.spatial.FunGeometricProperties`, which retrieves a property for a `Geometry`:
 
-``` 
- 
+```java
       public Sequence eval(Sequence[] args, Sequence contextSequence) throws XPathException {
         Sequence result = null;
     Sequence nodes = args[0];        
@@ -2585,7 +2492,6 @@ The second functions set is `org.exist.xquery.modules.spatial.FunGeometricProper
         }
     return result;
       }
-      
 ```
 
 The design is very much the same : we build an early result if empty sequences are involved, we get a `AbstractGMLJDBCIndex`, then we set a `propertyName`, which is actually a SQL field name, depending on the function's name.
@@ -2602,8 +2508,7 @@ We then *dynamically* build the property to be returned.
 
 The third functions set, `org.exist.xquery.modules.spatial.FunGMLProducers`, uses the same design :
 
-``` 
-             
+```java
       public Sequence eval(Sequence[] args, Sequence contextSequence)
         throws XPathException {
     Sequence result = null; 
@@ -2829,7 +2734,6 @@ The third functions set, `org.exist.xquery.modules.spatial.FunGMLProducers`, use
         }        
     return result;
       }
-      
 ```
 
 It looks more complicated because of the multiple possible argument counts. However, the pinciple remains the same: early result when empty sequences are involved, fetching of the `Geometry`ies (and of its/their SRS) from the DB, streaming if nothing can be fetched, then geometric computations after a transformation of the second `Geometry` if relevant.
@@ -2862,22 +2766,19 @@ Enable the spatial index and the spatial module in `${EXIST_HOME}/conf.xml` if i
 
 the spatial index:
 
-``` 
-             
-      <modules>
+```xml
+<modules>
         <module id="ngram-index" class="org.exist.indexing.ngram.NGramIndex"
          file="ngram.dbx" n="3"/>            
         <module id="spatial-index" class="org.exist.indexing.spatial.GMLHSQLIndex"
          connectionTimeout="10000" flushAfter="300" />
       </modules> 
-      
 ```
 
 and the spatial module:
 
-``` 
-             
-      <xquery enable-java-binding="no" enable-query-rewriting="no"  backwardCompatible="no">
+```xml
+<xquery enable-java-binding="no" enable-query-rewriting="no"  backwardCompatible="no">
         <builtin-modules>
           ...
       
@@ -2892,7 +2793,6 @@ and the spatial module:
 
         </builtin-modules>
       </xquery>             
-      
 ```
 
 This concludes the prerequisites for running the test.
@@ -2909,10 +2809,8 @@ Since this file refers to an OSGB-hosted schema, we will need to bypass validati
 
 Make sure the mode value is set like this:
 
-``` 
-     
-      <validation mode="no">
-      
+```xml
+<validation mode="no">
 ```
 
 We are now ready to start the demonstration and we will use the interactive client for that. Run either `${EXIST_HOME}/bin/client.bat` or `${EXIST_HOME}/bin/client.sh` from the command line (please read elsewhere if you do not know how to start it).
@@ -2933,20 +2831,18 @@ Let's now create a configuration file for this collection: `File/Create an empty
 
 Double-click on this document and let's replace its auto-generated content :
 
-``` 
-      <template/>
-      
+```xml
+<template/>
 ```
 
 with this one:
 
-``` 
-      <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
         <index>
           <gml flushAfter="200"/>
         </index>
       </collection>
-      
 ```
 
 > **Note**
@@ -2971,8 +2867,7 @@ Let's get back to the interactive client and open the query window (the one we g
 
 This query:
 
-``` 
-             
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:transform(
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -2981,16 +2876,14 @@ This query:
          </gml:coordinates></gml:LinearRing></gml:outerBoundaryIs>
         </gml:Polygon>, 
         "epsg:4326")    
-      
 ```
 
 ... is processed in a little bit less than 2 seconds. That could seem high, but there is a cost for the Geotools transformation factories initialization. Subsequent requests will be much faster, although there will always be a small cost for the streaming of the in-memory node to a `Geometry` object.
 
 The result is:
 
-``` 
-             
-      <gml:Polygon xmlns:gml="http://www.opengis.net/gml">
+```xml
+<gml:Polygon xmlns:gml="http://www.opengis.net/gml">
         <gml:outerBoundaryIs>
           <gml:LinearRing>
             <gml:coordinates decimal="." cs="," ts=" ">-3.7578,51.5743 -3.7579,51.5779 -3.755,51.5779 -3.7549,51.5743 -3.7578,51.5743
@@ -2998,7 +2891,6 @@ The result is:
       </gml:LinearRing>
     </gml:outerBoundaryIs>
       </gml:Polygon>
-      
 ```
 
 > **Note**
@@ -3007,7 +2899,7 @@ The result is:
 
 ... but people might find more convenient to perform this query :
 
-``` 
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:getEPSG4326WKT(
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -3018,17 +2910,14 @@ The result is:
       </gml:LinearRing>
     </gml:outerBoundaryIs>
       </gml:Polygon>)   
-      
 ```
 
 ... which returns:
 
-``` 
-             
-      POLYGON ((-3.7577853800140995 51.57430250509819, -3.7579241102503356 
+```xml
+POLYGON ((-3.7577853800140995 51.57430250509819, -3.7579241102503356 
       51.57789774692169, -3.7550389942943365 51.57794093512567, -3.754900491457913 51.57434568777196, 
       -3.7577853800140995 51.57430250509819)
-      
 ```
 
 So, 3 degrees West, 51 deegrees North... we must be indeed northern of Brittany, i.e. in south-western Great-Britain.
@@ -3037,8 +2926,7 @@ Let's see what our polygon looks like:
 
 Now, we continue doing something more practical:
 
-``` 
-             
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:intersects(//gml:Polygon,
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -3051,12 +2939,11 @@ Now, we continue doing something more practical:
      </gml:outerBoundaryIs>
       </gml:Polygon>
       ) 
-      
 ```
 
 This query returns 756 gml:Polygons in about 15 seconds. A subsequent call returns in just about 450 ms, not having the cost for initializations (in particular the first connection to the HSQLDB). A slighly modified query, in order to show the performance without utilising eXist's performant cache:
 
-``` 
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:intersects(//gml:Polygon,
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -3069,7 +2956,6 @@ This query returns 756 gml:Polygons in about 15 seconds. A subsequent call retur
       </gml:outerBoundaryIs>
         </gml:Polygon>
       )
-      
 ```
 
 ... retuns 755 gml:Polygon (one less) in just about 470 ms.
@@ -3078,7 +2964,7 @@ The result of our first intersection query looks like this:
 
 Let's try another type of spatial query:
 
-``` 
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:within(//gml:Polygon,
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -3091,14 +2977,13 @@ Let's try another type of spatial query:
       </gml:outerBoundaryIs>
         </gml:Polygon>
       ) 
-      
 ```
 
 It returns 598 gml:Polygons in just a little bit more than 400 ms. Here is what they look like:
 
 The last query of this session is just to demonstrate some interesting capabilities of the spatial functions:
 
-``` 
+```xquery
       declare namespace gml = "http://www.opengis.net/gml";
       spatial:buffer(
         <gml:Polygon srsName="osgb:BNG" xmlns:gml='http://www.opengis.net/gml'>
@@ -3112,7 +2997,6 @@ The last query of this session is just to demonstrate some interesting capabilit
        </gml:Polygon>,
        500
       )
-      
 ```
 
 See the (not so) rounded corners of our 500 metres buffer over Port-Talbot :
@@ -3127,11 +3011,10 @@ The first improvement is to plug in the getGeometriesForNodes() and getGeometric
 
 Indeed, a query like this one on our test file :
 
-``` 
+```xquery
 declare namespace gml = "http://www.opengis.net/gml";
 for $pol in //gml:Polygon
 return spatial:getArea($pol)
-    
 ```
 
 ... returns 5339 items through as many calls to the DB in... 51 seconds on an initialized index \! Intercepting the `SINGLE_STEP_EXECUTION` flag when the expression is analyzed would allow to call the 2 above methods rather than their "individual" counterparts, namely getGeometryForNode() and getGeometricPropertyForNode(). The expected performance improvement would be interesting.
@@ -3152,8 +3035,8 @@ Another interesting improvement would be to compute and return simplified `Geome
 
 This is how a hint configuration could look like :
 
-``` 
-  <gml flushAfter="200">
+```xml
+<gml flushAfter="200">
     <!-- divide the number of vertices by 2 -->
     <hint value="simplify1" method="simplify" parameter="2"/>
     <!-- divide the number of vertices by 4 -->
@@ -3161,7 +3044,6 @@ This is how a hint configuration could look like :
     <!-- reduce to a point -->
     <hint value="simplify3" method="point"/>  
   </gml>
-    
 ```
 
 We should also discuss with the other developers about the opportunity to have a `org.exist.indexing.Index` interface in the modularized indexes hierarchy. The abstract class `org.exist.indexing.AbstractIndex` provides some nice general-purpose methods and allows *static* members that are nearly mandatory (like `ID`). The like for `org.exist.indexing.StreamListener` versus `org.exist.indexing.AbstractStreamListener`.
@@ -3170,9 +3052,8 @@ More tests should also be driven. The spatial index has only be tested on one fi
 
 As always, the code could be written in a more efficient way. There are probably too many
 
-``` 
+```xquery
     if (...) ... else if(...) ... else ...
-    
 ```
 
 constructs in the code for instance. Also, we will have to follow Geotools progress to get rid of some of the more or less elegant workarounds we've had to implement.

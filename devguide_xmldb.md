@@ -20,7 +20,7 @@ Finally, *services* are requested for special tasks such as querying a collectio
 
 Programming with the XML:DB API is straightforward. You will find some code examples in the `samples/org/exist/examples/xmldb` directory. In the following simple example, a document can be retrieved from the eXist server and printed to standard output.
 
-``` java
+```java
 import org.xmldb.api.base.*;
 import org.xmldb.api.modules.*;
 import org.xmldb.api.*;
@@ -98,7 +98,7 @@ To query the repository, we may either use the standard `XPathQueryService` or e
 
 The following is an example of using the XML:DB API to execute a database query:
 
-``` java
+```java
 import org.xmldb.api.base.*;
 import org.xmldb.api.modules.*;
 import org.xmldb.api.*;
@@ -155,7 +155,7 @@ To execute the query, method service.query(xpath) is called. This method returns
 
 Internally, eXist does not distinguish between XPath and XQuery expressions. `XQueryService` thus maps to the same implementation class as `XPathQueryService`. However, it provides a few additional methods. Most important, when talking to an embedded database, `XQueryService` allows for the XQuery expression to be compiled as an internal representation, which can then be reused. With compilation, the previous example code would look as follows:
 
-``` java
+```java
 import org.xmldb.api.base.*;
 import org.xmldb.api.modules.*;
 import org.xmldb.api.*;
@@ -215,7 +215,7 @@ Next, we would like to store a new document into the repository. This is done by
 
 In some cases, the collection may not yet exist, and so we must create it. To create a new collection, call the createCollection method of the `CollectionManagementService` service. In the following example, we simply start at the root-collection object to get the `CollectionManagementService` service.
 
-``` java
+```java
 import java.io.File;
 import org.exist.xmldb.EXistResource;
 import org.xmldb.api.base.*;
@@ -337,7 +337,7 @@ Method scanIndexTerms() allows for a retrieval of the list of occurring words fo
 
 As explained above, passing a local XML:DB URI to the `DatabaseManager` means that the driver will try to start or access an embedded database instance. You can configure more than one database instance by setting the location of the central configuration file. The configuration file is set through the `configuration` property of the `DatabaseImpl` driver class. If you would like to use different drivers for different database instances, specify a name for the created instance through the `database-id` property. You may later use this name in the URI to refer to a database instance. The following fragment sets up two instances:
 
-``` java
+```java
 // initialize driver
 String driver = "org.exist.xmldb.DatabaseImpl";
 Class cl = Class.forName(driver);           

@@ -64,7 +64,7 @@ Avoid using any expensive operations such as String concatenation. String concat
 
 For database transaction, fewer places don’t rollback properly, here is an example:
 
-``` java
+```java
 Transaction trx = new Transaction();
 try
 {
@@ -89,7 +89,7 @@ Recommendations
 
 We recommend using the following structure for all database transactions to ensure data integrity.
 
-``` java
+```java
 //….
 finally
 {
@@ -106,7 +106,7 @@ Hard code is hard to maintain and may cause potential problems.
 
 Here is an example:
 
-``` java
+```java
 public static String buildAuthURL ( String action, String cls, WfProcess wfprocess, String rolevalue, String nextAction ) throws Exception
 {
     ReferenceFactory rf = new ReferenceFactory();
@@ -131,7 +131,7 @@ Resource should be released when it is not needed.
 
 Here is an example extracted from a system:
 
-``` java
+```java
 XXProperties XXp = XXProperties.getLocalProperties();
 Properties prop = new Properties();
 FileInputStream fis = new FileInputStream( XXp.getProperty ("XX.home", "e:/ptc/Windchill" ) + "/codebase/ext/misccorp/misccorp.properties" );
@@ -199,7 +199,7 @@ The occurrence of exceptions and the stack trace should also be logged as info l
 
 Logging calls should be wrapped in enablement checks so that arguments do not get unnecessarily evaluated for example:
 
-``` java
+```java
   If (getLogger().isDebugEnabled() {
     getLogger().debug("Entering - method - argList");
     getLogger().debug("Arg1 :"+ theArgValue1); 

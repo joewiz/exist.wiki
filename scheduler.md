@@ -16,7 +16,7 @@ The jobs that are initiated at system startup are invoked by the settings within
 
 The scheduler XQuery function module is activated by uncommenting the following in conf.xml:
 
-``` xml
+```xml
 <module class="org.exist.xquery.modules.scheduler.SchedulerModule" 
            uri="http://exist-db.org/xquery/scheduler" />
 ```
@@ -52,7 +52,7 @@ XQuery job's will be launched under the guest account initially, although the ru
 
 A Java job that is to be invoked from the XQuery function module has to be extended from the **org.exist.scheduler.UserJavaJob** class. A startup or system Java job that is invoked from the conf.xml file implements **org.exist.storage.SystemTask**.
 
-``` java
+```java
 package org.exist.scheduler;
 
 import java.util.Map;

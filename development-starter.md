@@ -128,7 +128,7 @@ For illustration, let's implement the traditional "Hello World\!" example:
 
 Create a new HTML view, `hello.html`, in eXide and add the following content. To create the file, choose File / New from the menu. Make sure you set the `file type` to HTML (see the drop down box at the top right in eXide).
 
-``` xml
+```xml
 <div class="templates:surround?with=templates/page.html&amp;at=content">
     <form action="">
         <label for="name">Enter your name:</label>
@@ -144,7 +144,7 @@ Save the HTML view to the root collection of your application, e.g. `/db/apps/tu
 
 Open `modules/app.xql` and add an XQuery function matching the `app:helloworld` template call:
 
-``` xquery
+```xquery
 declare function app:helloworld($node as node(), $model as map(*), $name as xs:string?) {
     if ($name) then
         <p>Hello {$name}!</p>

@@ -112,7 +112,7 @@ The task accepts the following parameters:
 
 System jobs can also be triggered from an XQuery using the `system:trigger-system-task` function defined in the "system" module:
 
-``` xquery
+```xquery
 let $params :=
  <parameters>
    <param name="output" value="export"/>
@@ -285,7 +285,7 @@ A manual "repair" step is required to get the package repository into sync again
 
 After a complete restore into a clean database, the clean-all and repair functions would typically be combined in the following XQuery:
 
-``` xquery
+```xquery
 xquery version "3.0";
 
 import module namespace repair="http://exist-db.org/xquery/repo/repair" 

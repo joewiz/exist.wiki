@@ -8,11 +8,15 @@ Get a standard distribution from eXist-db [download page](http://exist-db.org/ex
 
 Open a command line prompt and change to the directory where you just installed eXist-db. Call
 
+```bash
 build.sh dist-war
+```
 
 or
 
+```dos
 build.bat dist-war
+```
 
 once. This will generate a `.war` archive into directory `dist`.
 
@@ -24,33 +28,43 @@ Building eXist-db is quite easy and requires 3 simple steps:
 
 The GitHub URL for the develop branche is:
 
-git@github.com:eXist-db/exist.git
+    git@github.com:eXist-db/exist.git
 
 Please follow the instructions on [our GitHub page](https://github.com/eXist-db/exist) page ([README.md](https://github.com/eXist-db/exist/blob/develop/README.md) section)
 
 Before starting the build, your JAVA\_HOME environment variable should be set to point to the root directory of the JAVA JDK (note: JDK, not JRE\!). Open a console or a DOS box on windows and type:
 
+```dos
 set JAVA\_HOME=c:\\path\\to\\jdk
+```
 
 on windows or
 
+```bash
 export JAVA\_HOME=/path/to/jdk
+```
 
 on unix.
 
 Change into the eXist-db directory you just checked out and call
 
+```dos
 build.bat
+```
 
 on windows or on unix:
 
+```bash
 build.sh
+```
 
 ## Using the Build System
 
 You can rebuild all eXist-db packages from the standard distribution or the GitHub repository. You can even create a new distribution from the one you installed. For example, assume you installed eXist using the installer GUI, but you need to have an exist.war package for deployment within a different servlet engine. Just call the main build script (`build.sh` or `build.bat`) and pass it the target `dist-war`:
 
+```bash
 build.sh dist-war
+```
 
 This will create a fresh `.war` archive in the `dist` directory.
 
@@ -62,7 +76,9 @@ eXist-db relies on Ant for all compile and build tasks. Ant is included in the d
 
 Calling Ant without further argument will compile the sources and create the main jar-files (`exist.jar`, `exist-optional.jar`, `start.jar`).
 
+```bash
 build.sh -p
+```
 
 lists the available build targets. Passing one of these as argument to ant will call execute the corresponding target. The main targets are:
 
@@ -119,31 +135,35 @@ The database can be easily accessed with the Java client, when the client is lau
 
 To get started quickly, just execute the following command:
 
+```bash
 ./build.sh -f build/scripts/jarsigner.xml
+```
 
 This command sequentially creates the key.store file and signs a selection of jar files:
 
-    ./build.sh -f build/scripts/jarsigner.xml 
-    Starting Ant...
-    
-    Buildfile: ..../eXist-db/build/scripts/jarsigner.xml
-    
-    jnlp-prepare:
-    
-    jnlp-keygen:
-       [genkey] Generating Key for exist
-    
-    jnlp-sign-exist:
-      [signjar] Signing JAR: ..../eXist-db/exist-fluent.jar to ..../eXist-db/exist-fluent.jar as exist
-      [signjar] Signing JAR: ..../eXist-db/exist-optional.jar to ..../eXist-db/exist-optional.jar as exist
-      [signjar] Signing JAR: ..../eXist-db/exist.jar to ..../eXist-db/exist.jar as exist
-      [signjar] Signing JAR: ..../eXist-db/start.jar to ..../eXist-db/start.jar as exist
-    
-    jnlp-sign-core:
-      [signjar] Signing JAR: ..../eXist-db/lib/core/antlr-2.7.7.jar to ..../eXist-db/lib/core/antlr-2.7.7.jar as exist
-      [signjar] Signing JAR: ..../eXist-db/lib/core/commons-collections-3.2.1.jar to ..../eXist-db/lib/core/commons-collections-3.2.1.jar as exist
-      ....
-      [signjar] Signing JAR: ..../eXist-db/lib/core/xmlrpc-server-3.1.3.jar to ..../eXist-db/lib/core/xmlrpc-server-3.1.3.jar as exist
+```bash
+./build.sh -f build/scripts/jarsigner.xml 
+Starting Ant...
+
+Buildfile: ..../eXist-db/build/scripts/jarsigner.xml
+
+jnlp-prepare:
+
+jnlp-keygen:
+[genkey] Generating Key for exist
+
+jnlp-sign-exist:
+[signjar] Signing JAR: ..../eXist-db/exist-fluent.jar to ..../eXist-db/exist-fluent.jar as exist
+[signjar] Signing JAR: ..../eXist-db/exist-optional.jar to ..../eXist-db/exist-optional.jar as exist
+[signjar] Signing JAR: ..../eXist-db/exist.jar to ..../eXist-db/exist.jar as exist
+[signjar] Signing JAR: ..../eXist-db/start.jar to ..../eXist-db/start.jar as exist
+
+jnlp-sign-core:
+[signjar] Signing JAR: ..../eXist-db/lib/core/antlr-2.7.7.jar to ..../eXist-db/lib/core/antlr-2.7.7.jar as exist
+[signjar] Signing JAR: ..../eXist-db/lib/core/commons-collections-3.2.1.jar to ..../eXist-db/lib/core/commons-collections-3.2.1.jar as exist
+....
+[signjar] Signing JAR: ..../eXist-db/lib/core/xmlrpc-server-3.1.3.jar to ..../eXist-db/lib/core/xmlrpc-server-3.1.3.jar as exist
+```
 
 Note that this command needs to be executed just once. In subsequent builds newly generated jars are signed automatically.
 
@@ -151,102 +171,95 @@ Note that this command needs to be executed just once. In subsequent builds newl
 
 An overview of all available ant targets can be retrieved by executing the following command:
 
+```bash
 ./build.sh -projecthelp -f build/scripts/jarsigner.xml
+```
 
 The following ant targets are available for signing jar files:
 
-  - jnlp-all  
-    Create keystore file and sign all EXIST and CORE jar files. **(Default task)**
-
-  - jnlp-keygen  
-    Generate a new keystore file if not present.
-
-  - jnlp-clean  
-    Delete the keystore file.
-
-  - jnlp-sign-core  
-    Sign all CORE jar files in `lib/core`.
-
-  - jnlp-sign-exist  
-    Sign all EXIST jar files, e.g. exist.jar, exist-XX.jar and start.jar
-
-  - jnlp-unsign-all  
-    Unsign all jar files.
+- `jnlp-all`: Create keystore file and sign all EXIST and CORE jar files. **(Default task)**
+- `jnlp-keygen`: Generate a new keystore file if not present.
+- `jnlp-clean`: Delete the keystore file.
+- `jnlp-sign-core`: Sign all CORE jar files in `lib/core`.
+- `jnlp-sign-exist`: Sign all EXIST jar files, e.g. `exist.jar`, `exist-XX.jar` and `start.jar`
+- `jnlp-unsign-all`: Unsign all jar files.
 
 The target **jnlp-keygen** generates a new certificate file `key.store`. If this file is present the **EXIST jar files** are signed during each following build. The process of signing jar files can be stopped by removing this keystore file.
 
-The ant script contains two additional targets: **jetty-keygen** which generates a keystore file for the jetty server and **jnlp-pack200** which processes the signed jar files with **pack200** technology. More about the latter in the next section.
+The ant script contains two additional targets: **jetty-keygen** which generates a keystore file for the jetty server and **jnlp-pack200** which processes the signed jar files with pack200 technology. More about the latter in the next section.
 
 ### Reducing jar sizes with pack200 compression
 
 Pack200 is a compression technology introduced in Java 1.5.0. It has been designed for compressing jar files and works most efficiently on Java class files. Pack200 can reduce the size of a jar file up to 60% resulting into a significant reduction of the amount of downloaded webstart data.
 
-The webstart jar files can be compressed with pack200 with the following command: ./build.sh -f build/scripts/jarsigner.xml jnlp-pack200 This command consecutively performs the following steps for all jar files:
+The webstart jar files can be compressed with pack200 with the following command: 
 
-  - unsign
+```bash
+./build.sh -f build/scripts/jarsigner.xml jnlp-pack200
+```
 
-  - repack (normalization)
+This command consecutively performs the following steps for all jar files:
 
-  - sign
-
-  - compress with pack200
-
-  - compress with gzip
+- unsign
+- repack (normalization)
+- sign
+- compress with pack200
+- compress with gzip
 
 <!-- end list -->
 
-``` 
-                    ./build.sh -f build/scripts/jarsigner.xml jnlp-pack200
-                    Starting Ant...
-                    
-                    Buildfile: .../eXist-db/build/scripts/jarsigner.xml
-                    
-                    jnlp-pack200:
-                    
-                    jnlp-unsign-all:
-                    [unsignjar] Unsigning exist-fluent.jar
-                    [unsignjar] Unsigning exist-optional.jar
-                    [unsignjar] Unsigning exist.jar
-                    [unsignjar] Unsigning start.jar
-                    [unsignjar] Unsigning antlr-2.7.7.jar
-                    ...
-                    [unsignjar] Unsigning xmlrpc-server-3.1.3.jar
-                    [repack] Normalizing exist-fluent.jar
-                    [repack] Normalizing exist-optional.jar
-                    [repack] Normalizing exist.jar
-                    [repack] Normalizing start.jar
-                    [repack] Normalizing antlr-2.7.7.jar
-                    ...
-                    [repack] Normalizing xmlrpc-server-3.1.3.jar
-                    
-                    jnlp-prepare:
-                    
-                    jnlp-keygen:
-                    
-                    jnlp-sign-exist:
-                    [signjar] Signing JAR: .../eXist-db/exist-fluent.jar to .../eXist-db/exist-fluent.jar as exist
-                    [signjar] Signing JAR: .../eXist-db/exist-optional.jar to .../eXist-db/exist-optional.jar as exist
-                    [signjar] Signing JAR: .../eXist-db/exist.jar to .../eXist-db/exist.jar as exist
-                    [signjar] Signing JAR: .../eXist-db/start.jar to .../eXist-db/start.jar as exist
-                    
-                    jnlp-prepare:
-                    
-                    jnlp-keygen:
-                    
-                    jnlp-sign-core:
-                    [signjar] Signing JAR: .../eXist-db/lib/core/antlr-2.7.7.jar to .../eXist-db/lib/core/antlr-2.7.7.jar as exist
-                    ...
-                    [signjar] Signing JAR: .../eXist-db/lib/core/xmlrpc-server-3.1.3.jar to .../eXist-db/lib/core/xmlrpc-server-3.1.3.jar as exist
-                    [pack] Packing exist-fluent.jar
-                    [pack] Packing exist-optional.jar
-                    [pack] Packing exist.jar
-                    [pack] Packing start.jar
-                    [pack] Packing antlr-2.7.7.jar
-                    ...
-                    [pack] Packing xmlrpc-server-3.1.3.jar
-                    
-                    BUILD SUCCESSFUL
-                    Total time: 1 minute 0 seconds
+```bash
+./build.sh -f build/scripts/jarsigner.xml jnlp-pack200
+Starting Ant...
+
+Buildfile: .../eXist-db/build/scripts/jarsigner.xml
+
+jnlp-pack200:
+
+jnlp-unsign-all:
+[unsignjar] Unsigning exist-fluent.jar
+[unsignjar] Unsigning exist-optional.jar
+[unsignjar] Unsigning exist.jar
+[unsignjar] Unsigning start.jar
+[unsignjar] Unsigning antlr-2.7.7.jar
+...
+[unsignjar] Unsigning xmlrpc-server-3.1.3.jar
+[repack] Normalizing exist-fluent.jar
+[repack] Normalizing exist-optional.jar
+[repack] Normalizing exist.jar
+[repack] Normalizing start.jar
+[repack] Normalizing antlr-2.7.7.jar
+...
+[repack] Normalizing xmlrpc-server-3.1.3.jar
+
+jnlp-prepare:
+
+jnlp-keygen:
+
+jnlp-sign-exist:
+[signjar] Signing JAR: .../eXist-db/exist-fluent.jar to .../eXist-db/exist-fluent.jar as exist
+[signjar] Signing JAR: .../eXist-db/exist-optional.jar to .../eXist-db/exist-optional.jar as exist
+[signjar] Signing JAR: .../eXist-db/exist.jar to .../eXist-db/exist.jar as exist
+[signjar] Signing JAR: .../eXist-db/start.jar to .../eXist-db/start.jar as exist
+
+jnlp-prepare:
+
+jnlp-keygen:
+
+jnlp-sign-core:
+[signjar] Signing JAR: .../eXist-db/lib/core/antlr-2.7.7.jar to .../eXist-db/lib/core/antlr-2.7.7.jar as exist
+...
+[signjar] Signing JAR: .../eXist-db/lib/core/xmlrpc-server-3.1.3.jar to .../eXist-db/lib/core/xmlrpc-server-3.1.3.jar as exist
+[pack] Packing exist-fluent.jar
+[pack] Packing exist-optional.jar
+[pack] Packing exist.jar
+[pack] Packing start.jar
+[pack] Packing antlr-2.7.7.jar
+...
+[pack] Packing xmlrpc-server-3.1.3.jar
+
+BUILD SUCCESSFUL
+Total time: 1 minute 0 seconds
                         
 ```
 
@@ -254,22 +267,15 @@ The pack200 compression feature works with Java SE 6 update 10 ([Java6u10](http:
 
 ### References
 
-  - [Java Web Start](http://en.wikipedia.org/wiki/Java_Web_Start) (Wikipedia)
-
-  - Java Web Start: [Pack200 compression](http://en.wikipedia.org/wiki/Java_Web_Start#Pack200_compression) (Wikipedia)
-
-  - [Pack200](http://en.wikipedia.org/wiki/Pack200) (Wikipedia)
-
-  - [Pack200](http://wiki.eclipse.org/Pack200) (Eclipse.org)
-
-  - [Pack200 and Compression](http://java.sun.com/j2se/1.5.0/docs/guide/deployment/deployment-guide/pack200.html) for network deployment (Sun, bit out dated)
-
-  - Introducing Java SE 6 update 10: [Deployment Usability](http://java.sun.com/developer/technicalArticles/javase/java6u10/#usability) (Sun).
-
-  - Ant tasks: [ASOCAT](http://code.google.com/p/existdb-contrib/wiki/ASOCAT).
+- [Java Web Start](http://en.wikipedia.org/wiki/Java_Web_Start) (Wikipedia)
+- Java Web Start: [Pack200 compression](http://en.wikipedia.org/wiki/Java_Web_Start#Pack200_compression) (Wikipedia)
+- [Pack200](http://en.wikipedia.org/wiki/Pack200) (Wikipedia)
+- [Pack200](http://wiki.eclipse.org/Pack200) (Eclipse.org)
+- [Pack200 and Compression](http://java.sun.com/j2se/1.5.0/docs/guide/deployment/deployment-guide/pack200.html) for network deployment (Sun, bit out dated)
+- Introducing Java SE 6 update 10: [Deployment Usability](http://java.sun.com/developer/technicalArticles/javase/java6u10/#usability) (Sun).
+- Ant tasks: [ASOCAT](http://code.google.com/p/existdb-contrib/wiki/ASOCAT).
 
 ### Notes
 
-  - Sometimes when the jar files are signed, eXist-db does not start anymore. In this situation unsign the jar files first. Calling target 'jnlp-pack200' does always unsign all jar files as first step.
-
-  - The pack200 target is not executed automatically. If eXist-db code is changed and recompiled, you might want to execute the jnlp-pack200 target again.
+- Sometimes when the jar files are signed, eXist-db does not start anymore. In this situation unsign the jar files first. Calling target 'jnlp-pack200' does always unsign all jar files as first step.
+- The pack200 target is not executed automatically. If eXist-db code is changed and recompiled, you might want to execute the jnlp-pack200 target again.

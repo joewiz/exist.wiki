@@ -10,7 +10,7 @@ The xmldb functions can be used to create new database collections, or to store 
 
 The XQuery script below shows how to split a large RDF file into a series of smaller documents:
 
-``` xquery
+```xquery
 xquery version "3.0";
 
 declare namespace rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#";

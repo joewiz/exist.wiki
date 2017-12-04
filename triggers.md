@@ -114,8 +114,8 @@ The *event* attribute must be present and list each of the event types that the 
 
 The following example shows two XQuery Triggers configured, the first executes an XQuery stored in the database whereas the second executes XQuery placed inline in the collection.xconf:
 
-``` 
-                            <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
     <triggers>
         <trigger class="org.exist.collections.triggers.XQueryTrigger">
             <parameter name="url" value="xmldb:exist:///db/myTrigger.xql"/>
@@ -141,8 +141,8 @@ When configuring a Java Trigger any parameters defined will be passed in a named
 
 The following example shows a Java trigger configured:
 
-``` 
-                            <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
     <triggers>
         <trigger class="my.domain.testTrigger">
             <parameter name="myParam" value="myValue"/>
@@ -158,7 +158,7 @@ Here are some simple code examples of triggers
 
 ### XQuery
 
-``` xquery
+```xquery
 
 xquery version "1.0";
 
@@ -263,7 +263,7 @@ declare function local:log-event($type as xs:string, $event as xs:string, $objec
 
 ### Java
 
-``` java
+```java
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -430,8 +430,8 @@ This collection trigger will save all old versions of documents before they are 
 
 The *event* attribute is ignored by `HistoryTrigger`
 
-``` 
-                        <collection xmlns='http://exist-db.org/collection-config/1.0'>
+```xml
+<collection xmlns='http://exist-db.org/collection-config/1.0'>
      <triggers>
        <trigger class="org.exist.collections.triggers.HistoryTrigger"/>
      </triggers>

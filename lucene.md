@@ -14,8 +14,8 @@ Before building eXist-db, enable the Lucene full text index by enabling it accor
 
 Then *(re-)build eXist-db* using the provided `build.sh` or `build.bat`. The build process downloads the required Lucene jars automatically. If everything builds OK, you should find a jar `exist-lucene-module.jar` in the `lib/extensions` directory. Next, edit the main configuration file, `conf.xml` and un-comment the Lucene-related section:
 
-``` 
-                            <modules>
+```xml
+<modules>
     <module id="lucene-index" class="org.exist.indexing.lucene.LuceneIndex" buffer="32"/>
     ...
 </modules>
@@ -34,8 +34,8 @@ The index has a single configuration parameter which can be specified on the mod
 
 Like other indexes, you create a Lucene index by configuring it in a `collection.xconf` document. If you have never done that before, read the corresponding [documentation](indexing#idxconf). An example `collection.xconf` is shown below:
 
-``` 
-                    <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
     <index xmlns:atom="http://www.w3.org/2005/Atom"
         xmlns:html="http://www.w3.org/1999/xhtml"
         xmlns:wiki="http://exist-db.org/xquery/wiki">
@@ -61,8 +61,8 @@ Like other indexes, you create a Lucene index by configuring it in a `collection
                 
 ```
 
-``` 
-                    <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
     <index xmlns:atom="http://www.w3.org/2005/Atom"
         xmlns:html="http://www.w3.org/1999/xhtml"
         xmlns:wiki="http://exist-db.org/xquery/wiki">
@@ -88,8 +88,8 @@ Like other indexes, you create a Lucene index by configuring it in a `collection
                 
 ```
 
-``` 
-                    <collection xmlns="http://exist-db.org/collection-config/1.0">
+```xml
+<collection xmlns="http://exist-db.org/collection-config/1.0">
     <index xmlns:atom="http://www.w3.org/2005/Atom"
         xmlns:html="http://www.w3.org/1999/xhtml"
         xmlns:wiki="http://exist-db.org/xquery/wiki">
@@ -119,8 +119,8 @@ You can either define a Lucene index on a single element or attribute name (qnam
 
 creates an index ONLY on SPEECH. What is passed to Lucene is the string value of SPEECH, which includes the text of all its descendant text nodes (\*except\* those filtered out by an optional ignore). For example, consider the fragment:
 
-``` 
-                <SPEECH>
+```xml
+<SPEECH>
     <SPEAKER>Second Witch</SPEAKER>
     <LINE>Fillet of a fenny snake,</LINE>
     <LINE>In the cauldron boil and bake;</LINE>
@@ -142,23 +142,23 @@ will not return anything, even though LINE is a child of SPEECH and 'cauldron' w
 
 However, you are free to give the user both options, i.e. use SPEECH and LINE as context at the same time. How? Simply define a second index on LINE:
 
-``` 
-                <text qname="SPEECH"/>
+```xml
+<text qname="SPEECH"/>
 <text qname="LINE"/>
             
 ```
 
 Let's use a different example to illustrate that. Assume you have a document with encoded place names:
 
-``` 
-                    <p>He loves <placeName>Paris</placeName>.</p>
+```xml
+<p>He loves <placeName>Paris</placeName>.</p>
                 
 ```
 
 For a general query you probably want to search through all paragraphs. However, you may also want to provide an advanced search option, which allows the user to restrict his query to place names. To make this possible, simply define an index on placeName as well:
 
-``` 
-                    <lucene>
+```xml
+<lucene>
     <text qname="p"/>
     <text qname="placeName"/>
 </lucene>
@@ -179,8 +179,8 @@ In addition to defining an index on a given qname, you may also specify a "path"
 
 Assume you want to define an index on all the possible elements below SPEECH. You can do this by creating one index for every element:
 
-``` 
-                    <text qname="LINE"/>
+```xml
+<text qname="LINE"/>
 <text qname="SPEAKER"/>
                 
 ```
@@ -201,8 +201,8 @@ If you query a larger context, you can use the [KWIC](kwic) module to show the u
 
 By default, eXist-db's indexer assumes that element boundaries break a word or token. For example, if you have an element:
 
-``` 
-                            <size><width>12</width><height>8</height></size>
+```xml
+<size><width>12</width><height>8</height></size>
                         
 ```
 
@@ -210,8 +210,8 @@ You want "12" and "8" to be indexed as separate tokens, even though there's no w
 
 However, you usually don't want this behaviour for mixed content nodes. For example:
 
-``` 
-                            <p>This is <b>un</b>clear.</p>
+```xml
+<p>This is <b>un</b>clear.</p>
                         
 ```
 
@@ -227,8 +227,8 @@ The inline option can be specified globally, which means it will be applied to a
 
 Also, it is sometimes necessary to skip the content of an inlined element, which can appear in the middle of a text sequence you want to index. Notes are a good example:
 
-``` 
-                            <p>This is a paragraph
+```xml
+<p>This is a paragraph
 <note>containing an inline note</note>.</p>
                         
 ```
@@ -243,8 +243,8 @@ Like the inline tag, ignore may appear globally or within a single index definit
 
 The ignore only applies to descendants of an indexed element. You can still create another index on the ignored element itself. For example, you can have index definitions for p and note:
 
-``` 
-                            <lucene>
+```xml
+<lucene>
     <text qname="p"/>
     <text qname="note"/>
     <ignore qname="note"/>
@@ -266,8 +266,8 @@ may still find a match.
 
 A boost value can be assigned to an index to give it a higher score. The score for each match will be multiplied by the boost factor (default is: 1.0). For example, you may want to rank matches in titles higher than other matches. Here's how we configure the documentation search indexes in eXist-db:
 
-``` 
-                        <lucene>
+```xml
+<lucene>
     <analyzer class="org.apache.lucene.analysis.standard.StandardAnalyzer"/>
     <text qname="section">
         <ignore qname="title"/>
@@ -292,9 +292,8 @@ for $sect in /book//section\[ft:query(., "ngram")\] | /book//section\[ft:query(t
 
 Starting with eXist-db 3.0 a boost value can also be assigned to an index by attribute. This could be used to weight your search results even if you have flat data structures with the same attribute value pairs in attributes throughout your documents. Two flavours of dynamic weighting are available through the new pairs match-sibling-attribute, has-sibling-attribute and match-attribute, has-attribute child elements in the full-text index configuration. If you have data in Lexical metadata framework (LMF) format you will recognize these repeated structures of feat elements with 'att' attributes and 'val' attributes within LexicalEntry elements, e g feat att='writtenForm' val='LMF feature value'. The attribute boosting allows you to weight the results based on the value of the 'att' attribute so that eg hits in definitions come before hits in comments and examples. This behaviour is enabled by adding a child match-sibling-attr to a Lucene configuration text element. An example index configuration for it looks like this:
 
-``` 
-                  
-          <text qname='@val'>
+```xml
+<text qname='@val'>
                <match-sibling-attr qname='att'
                        value='writtenForm' boost='25'/>
           </text>
@@ -308,9 +307,8 @@ In the same way match-attr would be used for element qnames in the text element.
 
 If you do not care about any value of the sibling attribute then use the has-attribute index configuration variant. An example index configuration with has-attr looks like this:
 
-``` 
-                  
-            <text qname='feat'>
+```xml
+<text qname='feat'>
                <has-attr qname='xml:lang' boost='0'/>
                </text>
           
@@ -325,8 +323,8 @@ In the same way has-sibling-attr would be used for attribute qnames in the text 
 
 One of the strengths of Lucene is that it allows the developer to determine nearly every aspect of the text analysis. This is mostly done through analyzer classes, which combine a tokenizer with a chain of filters to post-process the tokenized text. eXist-db's Lucene module already allows different analyzers to be used for different indexes.
 
-``` 
-                        <lucene>
+```xml
+<lucene>
     <analyzer class="org.apache.lucene.analysis.standard.StandardAnalyzer"/>
     <analyzer id="ws" class="org.apache.lucene.analysis.core.WhitespaceAnalyzer"/>
     <text match="//SPEECH//*"/>
@@ -359,8 +357,7 @@ We currently support passing the following types:
 
 The value [Version\#LUCENE\_CURRENT](http://lucene.apache.org/core/4_10_4/core/org/apache/lucene/util/Version.html#LUCENE_CURRENT) is always added as first parameter for the analyzer constructor, but a fall back mechanism is present for older analyzers. The previously valid values "java.io.File" and "java.util.Set" can not be used since Lucene 4.
 
-``` 
-                            
+```xml
 <analyzer id="stdstops" class="org.apache.lucene.analysis.standard.StandardAnalyzer">
     <param name="stopwords" type="java.io.FileReader" value="/tmp/stop.txt"/>
 </analyzer>
@@ -368,8 +365,7 @@ The value [Version\#LUCENE\_CURRENT](http://lucene.apache.org/core/4_10_4/core/o
                         
 ```
 
-``` 
-                            
+```xml
 <analyzer id="stdstops" class="org.apache.lucene.analysis.standard.StandardAnalyzer">
     <param name="stopwords" type="org.apache.lucene.analysis.util.CharArraySet">
         <value>the</value>
@@ -384,8 +380,7 @@ The value [Version\#LUCENE\_CURRENT](http://lucene.apache.org/core/4_10_4/core/o
 
 Note that using the Snowball analyzer requires you to add additional libraries to lib/user.
 
-``` 
-                            
+```xml
 <analyzer id="sbstops" class="org.apache.lucene.analysis.snowball.SnowballAnalyzer">
     <param name="name" value="English"/>
     <param name="stopwords" type="org.apache.lucene.analysis.util.CharArraySet">
@@ -413,7 +408,7 @@ Such an index is called `named index`. See [section\_title](#query-a-named-index
 
 Querying lucene from XQuery is straightforward. For example:
 
-``` xquery
+```xquery
 for $m in //SPEECH[ft:query(., "boil bubble")]
 order by ft:score($m) descending
 return $m
@@ -443,7 +438,7 @@ You can thus use `ft:query-field` with an XPath filter expression just as you wo
 
 Lucene's default query syntax does not provide access to all available features. However, eXist-db's `ft:query` function also accepts a description of the query in XML as an alternative to passing a query string. The XML description closely mirrors Lucene's query API. It is transformed into an internal tree of query objects, which is directly passed to Lucene for execution. This has some advantages. For example, you can specify if the order of terms should be relevant for a phrase query:
 
-``` xquery
+```xquery
 let $query :=
     <query>
         <near ordered="no">miserable nation</near>
@@ -521,7 +516,7 @@ All elements in a query may have an optional `boost` parameter (a float value). 
 
 The ft:query function allows a third parameter, which can be used to pass some additional settings to the query engine. The parameter should contain an XML fragment which lists the configuration properties to be set as child elements:
 
-``` xquery
+```xquery
 let $options :=
     <options>
         <default-operator>and</default-operator>
@@ -553,7 +548,7 @@ This feature allows to add arbitrary fields to a binary or XML document and have
 
 The field indexes are not configured via `collection.xconf`. Instead we add fields programmatically from an XQuery (which could be run via a trigger):
 
-``` xquery
+```xquery
 ft:index("/db/demo/test.xml", <doc>
     <field name="title" store="yes">Indexing</field>
     <field name="author" store="yes">Me</field>

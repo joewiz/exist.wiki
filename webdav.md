@@ -16,7 +16,7 @@ The [Milton](http://milton.io) project maintains a detailed WebDAV client [compa
 
   - eXist's Milton based WebDAV interface does not currently support HTTP Digest Authentication.
 
-  - The size of an XML document is presented as a multiple of 4096 bytes, which is eXist's internal pagesize (see [conf.xml](configuration#conf.xml)). The actual size on an XML document stored in the database can not be determined because the size depends on many factors, e.g. the applied serialization parameters.
+  - The size of an XML document is presented as a multiple of 4096 bytes, which is eXist's internal pagesize (see [conf.xml](configuration#conf)). The actual size on an XML document stored in the database can not be determined because the size depends on many factors, e.g. the applied serialization parameters.
 
 The Milton-based WebDAV interface has been successfully tested with: Windows Web Folders (Windows XP/7), [AnyClient](http://www.jscape.com/products/file-transfer-clients/anyclient/) (cross-platform), macOS Finder, [Transmit](http://www.panic.com/transmit/) (macOS), [Cyberduck](http://cyberduck.ch/), davfs2 version 1.4.5 (Linux), OxygenXML and LibreOffice.
 
@@ -104,12 +104,12 @@ The first step is configuring LibreOffice to use the LibreOffice Open/Save dialo
 
 ## Serialization
 
-When retrieving an XML document via the WebDAV interface, the default serialization settings as defined in [conf.xml](configuration#conf.xml) are effective. It is possible to define specific for the WebDAV interface custom serialization settings.
+When retrieving an XML document via the WebDAV interface, the default serialization settings as defined in [conf.xml](configuration#conf) are effective. It is possible to define specific for the WebDAV interface custom serialization settings.
 
 Copy the file `extensions/webdav/webdav.properties` into the `$EXIST_HOME` directory and uncomment/modify the parameters. Changes in this file requires a restart of eXist-db.
 
-``` 
-                        ## XML Serialization options for the WevDAV
+```text
+## XML Serialization options for the WevDAV
 ## The file is read from EXIST_HOME
 ## Be carefull changing the default values !
 indent=no

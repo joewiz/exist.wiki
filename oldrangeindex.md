@@ -10,8 +10,8 @@ Range indexes provide a shortcut for the database to directly select nodes based
 
 To see how range indexes work, consider the following fragment:
 
-``` 
-                    <items>
+```xml
+<items>
     <item n="1">
        <name>Tall Bookcase</name>
        <price>299.99</price>
@@ -74,8 +74,8 @@ Concerning range indexes on strings there's another restriction to be considered
 
 ## Range index configuration
 
-``` 
-                    <!-- Range indexes -->
+```xml
+<!-- Range indexes -->
 <create qname="title" type="xs:string"/>
 <create qname="author" type="xs:string"/>
 <create qname="year" type="xs:integer"/>
@@ -94,8 +94,8 @@ As range indexes are type specific, the `type` attribute is always required. The
 
 Please note that the index configuration will only apply to the node specified via the `path` or `qname` attribute, not to descendants of that node. Consider a mixed content element like:
 
-``` 
-                    <mixed><s>un</s><s>even</s></mixed>
+```xml
+<mixed><s>un</s><s>even</s></mixed>
                 
 ```
 

@@ -95,8 +95,8 @@ To get started with an Atom Publishing Protocol enabled service you need to know
 
 Given a service URL, a GET request will return an XML document that enumerates the workspaces and collections available to use. This is a simple document of the following structure:
 
-``` 
-                    <?xml version="1.0" encoding='utf-8'?>
+```xml
+<?xml version="1.0" encoding='utf-8'?>
 <service xmlns="http://purl.org/atom/app#">
   <workspace title="Main Site" >
     <collection
@@ -158,8 +158,8 @@ Service introspection is provided by the 'introspect' module. A GET request on a
 
 The 'query' module allows you to query your collection's feed by a POST of an XQuery. The POST is sent to the collection path prefixed with /atom/query/ and is run against the collection's feed document. This module is how both the Introspect and Topic modules are implemented. For example, if you want to generate a feed of all the feeds in all sub-collections, the following query could be sent:
 
-``` 
-                    <feed xmlns="http://www.w3.org/2005/Atom" xmlns:atom="http://www.w3.org/2005/Atom">
+```xml
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:atom="http://www.w3.org/2005/Atom">
    <title>All Feeds Example</title>
    <id>id:all</id>
    {
@@ -287,8 +287,8 @@ A service provider can query their blog to display the entries for a particular 
 
 The Atom Servlet must be enabled to have Atom services provided by the standalone configuration. This is done by adding or enabled the Atom Servlet implementation in server.xml:
 
-``` 
-                        <servlet enabled="yes"
+```xml
+<servlet enabled="yes"
          context="/atom/*"
          class="org.exist.atom.http.AtomServlet"/>
                     
@@ -298,8 +298,8 @@ The Atom Servlet must be enabled to have Atom services provided by the standalon
 
 By default, without any configuration file, all the atom modules are provided. If there is an atom-services.xml document in the eXist home directory, that configuration will be used instead.
 
-``` 
-                    <atom-services xmlns="http://www.exist-db.org/Vocabulary/AtomConfiguration/2006/1/0">
+```xml
+<atom-services xmlns="http://www.exist-db.org/Vocabulary/AtomConfiguration/2006/1/0">
 <module name="edit" class="org.exist.atom.modules.AtomProtocol"/>
 <module name="content" class="org.exist.atom.modules.AtomFeeds"/>
 <module name="query" query-by-post="true"/>

@@ -20,7 +20,7 @@ Both services are described in the Java docs regarding their interfaces. Visit: 
 
 The following SOAP example (available at: `samples/org/exist/examples/soap/GetDocument.java`) demonstrates how to retrieve a document from the database:
 
-``` java
+```java
 package org.exist.examples.soap;
 
 import org.exist.soap.Query;

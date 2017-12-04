@@ -31,7 +31,7 @@ To enable version for a collection, you have to edit the collection's `.xconf` c
 
 Within the collection's `.xconf`, you should register the trigger class `org.exist.versioning.VersioningTrigger` for the "create", "update", "delete", "copy" and "move" events:
 
-``` xml
+```xml
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <index>
         <fulltext default="none" attributes="no">
@@ -62,7 +62,7 @@ The `overwrite="no"` setting prevents this. However, eXist has no control over t
 
 In order to detect conflicting writes, the versioning extension needs to keep track of the base revision to which changes were applied. It does this by inserting special metadata attributes into a document when it is retrieved from the database. For this purpose, a *custom filter* has to be registered with eXist's serializer. This is done in the serializer section in the main configuration file, `conf.xml`. Add a custom-filter child tag to the serializer element and set its `class` attribute to `org.exist.versioning.VersioningFilter`:
 
-``` xml
+```xml
 <serializer add-exist-id="none" compress-output="no" enable-xinclude="yes"
             enable-xsl="no" indent="yes" match-tagging-attributes="no" 
             match-tagging-elements="no">
@@ -92,14 +92,14 @@ The versioning extension uses the collection `/db/system/versions` to store base
 
 Like the admin webapp, you can use XQuery functions to access the revision history or restore a given revision. eXist provides a single XQuery module for that. For example, to view the history of a resource, use the following query:
 
-``` xquery
+```xquery
 import module namespace v="http://exist-db.org/versioning";
 v:history(doc("/db/shakespeare/plays/hamlet.xml"))
 ```
 
 This should return an XML fragment like the following:
 
-``` xml
+```xml
 <v:history>
     <v:document>/db/shakespeare/plays/hamlet.xml</v:document>
     <v:revisions>
@@ -117,7 +117,7 @@ This should return an XML fragment like the following:
 
 The most important function is `v:doc`, which is used to restore an arbitrary revision of a document on the fly. You can use this function similar to the standard `fn:doc` to query the revision. For example:
 
-``` xquery
+```xquery
 import module namespace v="http://exist-db.org/versioning";
 v:doc(doc("/db/shakespeare/plays/hamlet.xml"), 35)//SPEECH[SPEAKER="HAMLET"]
 ```
@@ -128,14 +128,14 @@ This will restore revision 35 of `hamlet.xml` and then find all SPEECH elements 
 
 To avoid that a user overwrites the changes made by another user, eXist needs to know upon which revision the user's changes are based. To make this possible, the versioning filter adds a number of metadata attributes to the root element of a document when it is serialized (e.g. to be opened in an editor). The inserted metadata attributes are all in a separate versioning namespace and will never be stored in the db. The following fragment shows the added attributes:
 
-``` xml
+```xml
 <PLAY xmlns:v="http://exist-db.org/versioning" v:revision="36" v:key="12343e4940b24" 
 v:path="/db/shakespeare/plays/hamlet.xml">...</PLAY>
 ```
 
 As described above ("Setup"), when eXist detects a potential write conflict, it cannot do more than to reject the update and raise an error. However, there's an XQuery function which can be used by clients to check if newer revisions exist. You pass it the revision number and the unique key as given in the versioning attributes of the document root element. If the function returns the empty sequence, no newer revisions exist in the database. Otherwise, the function returns the version documents of each newer revision.
 
-``` xquery
+```xquery
 import module namespace v="http://exist-db.org/versioning";
 v:find-newer-revision(doc("/db/shakespeare/plays/hamlet.xml"), 36, "12343e4940b24")
 ```

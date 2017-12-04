@@ -36,7 +36,7 @@ eXist comes with a web-based tool for doing XQuery development called eXide. Alt
 
 ### Learning how to update XML documents
 
-eXist comes with a set of operations for updating on-disk XML documents. [eXist XQuery Update Operations](update_ext.xml)
+eXist comes with a set of operations for updating on-disk XML documents. [eXist XQuery Update Operations](update_ext)
 
 ### Learning how to debug XQuery
 

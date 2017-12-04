@@ -117,7 +117,7 @@ http://localhost:8080/exist/status?c=memory\&c=instances
 
 This should return an XML document as follows:
 
-``` xml
+```xml
 <jmx:jmx xmlns:jmx="http://exist-db.org/jmx"> 
     <jmx:MemoryImpl name="java.lang:type=Memory"> 
         <jmx:HeapMemoryUsage> 
@@ -158,7 +158,7 @@ http://localhost:8080/exist/status?operation=ping\&t=2000
 
 If the ping returns within the specified timeout, the servlet returns the attributes of the SanityReport JMX bean, which will include an element \<jmx:Status\>PING\_OK\</jmx:Status\>:
 
-``` xml
+```xml
 <jmx:jmx xmlns:jmx="http://exist-db.org/jmx"> 
     <jmx:SanityReport name="org.exist.management.exist.tasks:type=SanityReport"> 
         <jmx:Status>PING_OK</jmx:Status> 
@@ -174,7 +174,7 @@ If the ping returns within the specified timeout, the servlet returns the attrib
 
 If the ping takes longer than the timeout, you'll instead find an element \<jmx:error\> in the returned XML. In this case, additional information on running queries, memory consumption and database locks will be provided:
 
-``` xml
+```xml
 <jmx:jmx xmlns:jmx="http://exist-db.org/jmx"> 
     <jmx:error>no response on ping after 2000ms</jmx:error> 
     <jmx:SanityReport name="org.exist.management.exist.tasks:type=SanityReport"> 

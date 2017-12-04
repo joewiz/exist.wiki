@@ -44,7 +44,7 @@ Though library packages do not really need `repo.xml`, we recommend to always pr
 
 As an example, the EXPath descriptor for the documentation app is shown below:
 
-``` xml
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://expath.org/ns/pkg" name="http://exist-db.org/apps/doc" abbrev="doc" version="0.3.2" spec="1.0">
     <title>eXist-db Documentation App</title>
@@ -75,7 +75,7 @@ As shown above, a package may depend on one or more other packages. The Package 
 
 A dependency on another package is defined by reference to the unique name of the other package (as given in the name attribute (URI) of the expath-pkg.xml descriptor):
 
-``` xml
+```xml
 <dependency package="http://exist-db.org/apps/shared"/>
 ```
 
@@ -99,13 +99,15 @@ In addition to dependencies on other packages, it is also possible to require a 
 
 To require a specific eXist-db version, include a processor dependency in your descriptor:
 
-\<dependency processor="eXist-db" version="trunk \&gt; rev 18070"/\>
+```xml
+<dependency processor="eXist-db" version="trunk &gt; rev 18070"/>
+```
 
 ### Library Modules
 
 A package may list one or more library modules to register with eXist-db. The registered modules will become globally available within the eXist-db instance and may be used by other packages without knowing where the module code is stored. For example, the following descriptor registers the module functx.xql using the given namespace:
 
-``` xml
+```xml
 <package xmlns="http://expath.org/ns/pkg"
          name="http://www.functx.com"
          abbrev="functx"
@@ -124,15 +126,15 @@ A package may list one or more library modules to register with eXist-db. The re
 
 The namespace has to correspond to the namespace defined in the module declaration of the XQuery module. The file should be placed into a subdirectory of the .xar archive, named "content". The structure of the .xar for the functx library would thus look as follows:
 
-    /expath-pkg.xml
-    /repo.xml
-    /content/functx.xql
+- `/expath-pkg.xml`
+- `/repo.xml`
+- `/content/functx.xql`
 
 Only XQuery files which are registered in expath-pkg.xml need to go into the special directory. You are free to keep other XQuery files wherever you want. Also, XQuery resources which are only used by a single application should *not* be registered (to avoid messing up the global context). Registering a module only makes sense for libraries which will likely be used by several applications.
 
 After installing the package, you should be able to use the registered XQuery modules from anywhere within the database instance without knowing the exact import path. Thus the following import statement will be sufficient to import the functx module:
 
-``` xquery
+```xquery
 import module namespace functx="http://www.functx.com";
 
 functx:capitalize-first('hello')
@@ -142,7 +144,7 @@ functx:capitalize-first('hello')
 
 eXist-db also supports XQuery extension modules written in Java. They require a slightly different mechanism for integration into a `.xar` package. This is an extension to the standard EXPath format and should thus go into a separate file, named `exist.xml`. As an example, the exist.xml descriptor of the cryptographic extension module is shown below:
 
-``` xml
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://exist-db.org/ns/expath-pkg">
     <jar>expath-crypto.jar</jar>
@@ -163,7 +165,7 @@ The java element registers an XQuery extension module written in Java. This is s
 
 The deployment descriptor contains additional metadata and defines how the package will be installed into an eXist-db database instance. An example is given below:
 
-``` xml
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <meta xmlns="http://exist-db.org/xquery/repo">
     <description>eXist documentation application.</description>
@@ -215,7 +217,16 @@ The general metadata fields should not need to be explained. The relevant elemen
     
     The target collection, the file system path to the current package directory and eXist-db's home directory are passed to the script as external variables:
     
-    (: file path pointing to the eXist-db installation directory :) declare variable $home external; (: path to the directory containing the unpacked .xar package :) declare variable $dir external; (: the target collection into which the app is deployed :) declare variable $target external;
+    ```xquery
+    (: file path pointing to the eXist-db installation directory :) 
+    declare variable $home external; 
+    
+    (: path to the directory containing the unpacked .xar package :) 
+    declare variable $dir external; 
+    
+    (: the target collection into which the app is deployed :) 
+    declare variable $target external;
+    ```
     
     The script may use those variables to read files contained in the package.
 
@@ -231,13 +242,13 @@ The general metadata fields should not need to be explained. The relevant elemen
 
 The root collection for deployed packages can be configured in `conf.xml`:
 
-``` xml
+```xml
 <repository root="/db/apps"/>
 ```
 
 The install location specified in the `target` element of `repo.xml` will always be relative to this root collection.
 
-eXist-db's URL rewriting is by default configured to map any path starting with `/apps` to the repository root collection. Check `webapp/WEB-INF/controller-config.xml` and the [URL rewriting documentation](http://localhost:8080/exist/apps/doc/urlrewrite.xml).
+eXist-db's URL rewriting is by default configured to map any path starting with `/apps` to the repository root collection. Check `webapp/WEB-INF/controller-config.xml` and the [URL rewriting documentation](urlrewrite).
 
 ## Programmatically installing packages
 
@@ -255,7 +266,7 @@ The `repo:install-and-deploy-from-db` function works in a similar way, but reads
 
 To uninstall a package, you should first call `repo:undeploy`, followed by `repo:remove`, e.g.:
 
-``` xquery
+```xquery
 repo:undeploy("http://exist-db.org/apps/demo"), repo:remove("http://exist-db.org/apps/demo")
 ```
 
@@ -273,7 +284,7 @@ Packages should be portable and should thus not make any assumptions about the c
 
 If an XQuery needs to access data provided by another package, it should locate the other package by its package name and not by using an absolute collection path which may change in the future. For example, if an application requires access to data stored in another package called "data-pkg", it could define a variable to point to the correct collection as follows:
 
-``` xquery
+```xquery
 declare namespace expath = "http://expath.org/ns/pkg";
 
 declare variable $local:data-pkg-collection :=

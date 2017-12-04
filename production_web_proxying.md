@@ -36,7 +36,7 @@ In this example we look at how to proxy a web domain name onto an eXist-db Colle
 
 This needs to be added to the http section of the nginx.conf file -
 
-``` nginx
+```nginx
 # header helpers for reverse proxied servers
 proxy_set_header        Host                    $host;                          # Ensures the actual hostname is sent to eXist-db and not 'localhost' (needed in eXist-db for server-name in controller-config.xml)
 proxy_set_header        X-Real-IP               $remote_addr;                   # The Real IP of the client and not the IP of nginx proxy
@@ -61,7 +61,7 @@ server {
 
 This needs to be added to your httpd.conf -
 
-``` xml
+```xml
 <VirtualHost *:80>
     ProxyRequests       off
     ServerName      www.mywebsite.com

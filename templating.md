@@ -48,7 +48,7 @@ The templating framework supports both alternatives.
 
 A templating function is an ordinary XQuery function in a module which takes at least two parameters (of a certain type), though additional parameters are allowed. If a function does not follow this convention, it will simply be ignored by the templating framework. For example, our "Hello world\!" function could be defined as follows:
 
-``` xquery
+```xquery
 declare function demo:hello($node as node(), $model as map(*), $language as xs:string, $user as xs:string) as element(div) {
     <div>
     {
@@ -90,7 +90,7 @@ Our "Hello world" example above does not preserve the div from which it was call
 
 A second annotation can be used to provide a default value for a parameter: `%templates:default("parameter", "value1", "value2", ...)`. For example, we may want to set the $language parameter to "en" if the value cannot be determined otherwise:
 
-``` xquery
+```xquery
 declare 
     %templates:wrap %templates:default("language", "en")
 function demo:hello($node as node(), $model as map(*), $language as xs:string, $user as xs:string) as xs:string {
@@ -112,7 +112,7 @@ In a more complex application, a view will have many templating functions, which
 
 This is where the `$model` parameter becomes important. It is passed to all template functions and they can add data to it, which will then be available to nested template calls. A search page could thus contain HTML like this:
 
-``` xml
+```xml
 <div class="demo:search">
     <p>Found <span class="demo:hit-count"></span> hits</p>
     <ul class="demo:result-list"></ul>
@@ -121,7 +121,7 @@ This is where the `$model` parameter becomes important. It is passed to all temp
 
 The `demo:hit-count` and `demo:result-list` occur inside the div calling `demo:search`. They are thus nested template calls. `demo:search` would probably perform the actual search operation based on the parameters passed by the user. But instead of directly printing the search result in HTML, it delegates this to the nested templates. demo:search might be implemented as:
 
-``` xquery
+```xquery
 declare 
     %templates:wrap
 function demo:search($node as node(), $model as map(*), $query as xs:string) as map(*) {
@@ -142,7 +142,7 @@ function demo:search($node as node(), $model as map(*), $query as xs:string) as 
 
 The `demo:hit-count` and `demo:result-list` can thus access the query results in the `$model` map passed to them:
 
-``` xquery
+```xquery
 declare function demo:hit-count($node as node(), $model as map(*)) as xs:integer {
     count($model("result"))
 };
@@ -153,7 +153,7 @@ declare function demo:hit-count($node as node(), $model as map(*)) as xs:integer
 Inside a templating function, you can also call `templates:process($nodes
                         as node()*, $model as map(*))` to let the templating module process the given node sequence. You just need to make sure you are not running into an endless loop by calling `templates:process` on the currently processed node. A common pattern is to trigger `templates:process` on the children of the current node:
 
-``` xquery
+```xquery
 templates:process($node/node(), $model)
 ```
 
@@ -161,7 +161,7 @@ This is comparable to calling xsl:apply-templates in XSLT and will have the same
 
 For example, it is sometimes necessary to first process all the descendant nodes of the current element, then apply some action to the processed tree. The documentation app has a function, `config:expand-links`, which scans the final document tree for links and expands them. The function is implemented as follows:
 
-``` xquery
+```xquery
 declare %templates:wrap function config:expand-links($node as node(), $model as map(*), $base as xs:string?) {
     for $node in templates:process($node/node(), $model)
     return
@@ -173,7 +173,7 @@ declare %templates:wrap function config:expand-links($node as node(), $model as 
 
 The templating module is entirely implemented in XQuery. It provides a single public function, `templates:apply`. A complete main module which calls the templating framework to process an HTML file passed in the HTTP request body could look as follows:
 
-``` xquery
+```xquery
 (:~
  : This is the main XQuery which will (by default) be called by controller.xql
  : to process any URI ending with ".html". It receives the HTML from
@@ -215,7 +215,7 @@ return
 
 This module would be called from the URL rewriting controller. For example, we could add a rule to `controller.xql` to pass any .html resource to the above main query (saved to `modules/view.xql`):
 
-``` xquery
+```xquery
 (: Pass all requests to HTML files through view.xql, which handles HTML templating :)
 if (ends-with($exist:resource, ".html")) then
     <dispatch xmlns="http://exist.sourceforge.net/NS/exist">

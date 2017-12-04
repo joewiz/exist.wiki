@@ -52,8 +52,7 @@ eXist-db implements all features described in the XQuery 1.0 specification, with
 
   - Schema-related Features (`validate` and `import schema`). eXist-db's XQuery processor does currently not support the [schema import](http://www.w3.org/TR/xquery/#id-schema-import-feature) and [schema validation features](http://www.w3.org/TR/xquery/#id-schema-validation-feature) defined as [optional](http://www.w3.org/TR/xquery/#id-conform-optional-features) in the XQuery specification. eXist-db provides [extension functions]({fundocs}/view.html?uri=http://exist-db.org/xquery/validation&location=java:org.exist.xquery.functions.validation.ValidationModule) to perform XML validation. The database does not store type information along with the nodes. It therefore cannot know the typed value of a node and has to assume `xs:untypedAtomic`. This is the behaviour defined by the XQuery specification.
 
-  - eXist-db does not support specifying a data type in an element or attribute test. The node test `element(test-node)` is supported, but the test `element(test-node,
-                                    xs:integer)` will result in a syntax error.
+  - eXist-db does not support specifying a data type in an element or attribute test. The node test `element(test-node)` is supported, but the test `element(test-node, xs:integer)` will result in a syntax error.
 
 eXist-db does nevertheless support strong typing whenever the expected type of an expression, a function argument or function return value is explicitly specified or can be known otherwise. eXist-db is not lax about type checks.
 
@@ -72,15 +71,15 @@ eXist-db implements the following features of the ["XQuery 3.0"](http://www.w3.o
     order by $speaker
     return
         <speaker name="{$speaker}">
-        { $speechBySpeaker }
+            { $speechBySpeaker }
         </speaker>
     ```
     
     queries the Shakespeare plays and groups the result by speaker.
 
-  - Try/Catch: The try/catch expression provides error handling for dynamic errors and type errors. For example, try { 'a' + 7 } catch \* { concat($err:code, ": ", $err:description) } returns the full error (excerpted here): err:XPTY0004: It is a type error if... For more information, see the article on the eXist-db blog, [Try-Catch Expression](http://atomic.exist-db.org/HowTo/XQuery3/Try-CatchExpression) and the [specification](http://www.w3.org/TR/xquery-30/#id-try-catch).
+  - Try/Catch: The try/catch expression provides error handling for dynamic errors and type errors. For example, `try { 'a' + 7 } catch \* { concat($err:code, ": ", $err:description) }` returns the full error (excerpted here): `err:XPTY0004: It is a type error if...` For more information, see the article on the eXist-db blog, [Try-Catch Expression](http://atomic.exist-db.org/HowTo/XQuery3/Try-CatchExpression) and the [specification](http://www.w3.org/TR/xquery-30/#id-try-catch).
 
-  - The new String Concatenation expression: A convenient alternative to the `concat()` function. Strings can be joined with ||. For example, "Hello " || $world || "\!" is equivalent to concat("Hello", $world, "\!"). See the original [announcement](http://markmail.org/message/a7dmmhixwbbnwikt) on exist-open and the [specification](http://www.w3.org/TR/xquery-30/#id-string-concat-expr).
+  - The new String Concatenation expression: A convenient alternative to the `concat()` function. Strings can be joined with `||`. For example, `"Hello " || $world || "\!" is equivalent to concat("Hello", $world, "\!")`. See the original [announcement](http://markmail.org/message/a7dmmhixwbbnwikt) on exist-open and the [specification](http://www.w3.org/TR/xquery-30/#id-string-concat-expr).
 
   - The Simple Map Operator: Can be used to replace short "for" loops, providing performance benefits due to its simpler processing compared to a full "for" statement. In an example like ("red", "blue", "green") \! string-length() \! (. \* 2), the right-hand expression is evaluated once for each item in the sequence to the left of "\!". The example results in 6, 8, 10. See the original [announcement](http://markmail.org/message/a7dmmhixwbbnwikt) on exist-open and the [specification](http://www.w3.org/TR/xquery-30/#id-map-operator).
 
@@ -136,7 +135,7 @@ Support for arrays has been implemented, but it is not in the official codebase 
 
   - Full Text Search: eXist-db has an implementation-specific [Full Text Search facility](lucene), built on the Lucene library (among several methods of [indexing](indexing)). It does not currently support the syntax in the W3C [XQuery and XPath Full Text 1.0](http://www.w3.org/TR/xpath-full-text-10/) Recommendation.
 
-  - XQuery Update: eXist-db has an implementation-specific [XQuery Update syntax](update_ext.xml). It does not currently support the syntax in the W3C [XQuery Update Facility 1.0](http://www.w3.org/TR/xquery-update-10/) Recommendation. The main difference is that the eXist-db implementation supports in-place updates. Switching to the W3C recommendation would break backwards compatibility. We postponed this step to after 2.0.
+  - XQuery Update: eXist-db has an implementation-specific [XQuery Update syntax](update_ext). It does not currently support the syntax in the W3C [XQuery Update Facility 1.0](http://www.w3.org/TR/xquery-update-10/) Recommendation. The main difference is that the eXist-db implementation supports in-place updates. Switching to the W3C recommendation would break backwards compatibility. We postponed this step to after 2.0.
 
 ## Function Library
 
@@ -192,8 +191,8 @@ If the location specified in an import statement is a relative URI, the query en
 
 Preloaded modules do not need to be explicitly imported or declared in the prolog of queries. The builtin-modules element in `conf.xml` lists the namespaces and the corresponding Java class that implements the module of all modules to be preloaded:
 
-``` 
-                        <xquery enable-java-binding="no">
+```xml
+<xquery enable-java-binding="no">
     <builtin-modules>
         <module uri="http://exist-db.org/xquery/util"
             class="org.exist.xquery.functions.util.UtilModule"/>
@@ -230,7 +229,7 @@ eXist-db offers a number of additional functions. While the XQuery Function Docu
 
 eXist-db supports calls to arbitrary Java methods from within XQuery. The binding mechanism follows the short-cut technique introduced by [Saxon](http://saxon.sf.net). The class where the external function will be found is identified by the namespace URI of the function call. The namespace URI should start with the prefix `java:` followed by the fully qualified class name of the class. For example, the following code snippet calls the static method sqrt (square-root function) of class `java.lang.Math`:
 
-``` xquery
+```xquery
 declare namespace math="java:java.lang.Math";
 math:sqrt(2)
 ```
@@ -243,7 +242,7 @@ If more than one method in the class matches the given name and parameter count,
 
 *Instance methods* are called by supplying a valid Java object as first parameter. The Java object has to be an instance of the given class. For example, the following snippet lists all files and directories in the current directory:
 
-``` xquery
+```xquery
 
 declare namespace file="java:java.io.File";
 
@@ -289,7 +288,7 @@ Moreover, the class `org.exist.xpath.AbstractInternalModule` already provides an
 
 A function is a class extending `org.exist.xquery.Function` or `org.exist.xquery.BasicFunction`. Functions without special requirements (e.g. overloading) should subclass BasicFunction. To illustrate, the following is a simple function definition:
 
-``` java
+```java
 
 public class EchoFunction extends BasicFunction {
 
@@ -330,7 +329,7 @@ In XQuery, all values are passed as sequences. A sequence consists of one or mor
 
 In the next step, we want to add the function to a new module, and therefore provide a driver class. The driver class defines a namespace URI and a default prefix for the module. Functions are registered by passing an array of `FunctionDef` to the constructor. The following is an example driver class definition:
 
-``` java
+```java
 public class ExampleModule extends AbstractInternalModule {
 
 public final static String NAMESPACE_URI = 
@@ -359,7 +358,7 @@ public String getDefaultPrefix() {
 
 Finally, we are able to use this newly created module in an XQuery script:
 
-``` xquery
+```xquery
 
 xquery version "1.0";
 
@@ -496,8 +495,8 @@ Provides a simple way to measure the time for executing a given expression. For 
 
 creates a timer for the expression enclosed in curly braces and prints timing information to the trace logger. Please note that trace needs to be enabled in `log4j.xml`:
 
-``` 
-                        <root>
+```xml
+<root>
     <priority value="trace"/>
     <appender-ref ref="console"/>
 </root>

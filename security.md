@@ -10,8 +10,8 @@ eXist-db has a central Security Manager which is configured by the file `/db/sys
 
 This example Security Manager configuration file defines a URL to be used for authentication:
 
-``` xml
-        <security-manager xmlns="http://exist-db.org/Configuration" last-account-id="11" last-group-id="10" version="2.0">
+```xml
+<security-manager xmlns="http://exist-db.org/Configuration" last-account-id="11" last-group-id="10" version="2.0">
     <Authentication-Entry-Point>/authentication/login</Authentication-Entry-Point>
 </security-manager>
                 
@@ -19,8 +19,8 @@ This example Security Manager configuration file defines a URL to be used for au
 
 The Security Manager also features an authentication event listener that you can configure to call a custom XQuery module on each authentication event. For example, this configuration file would pass authentication events to a module, `/db/security-events.xq`, which performs actions when an authentication event occurs.
 
-``` xml
-        <security-manager ... version="2.0">
+```xml
+<security-manager ... version="2.0">
     ...
     <events script-uri="/db/security-events.xq"/>
     ...
@@ -30,7 +30,7 @@ The Security Manager also features an authentication event listener that you can
 
 The XQuery module that receives the authentication events must be a library module in the <http://exist-db.org/security/events> namespace and must have a function called `authentication()`. This example sends a log message to the console.
 
-``` xquery
+```xquery
         xquery version "3.0";
  
 module namespace sec-ev="http://exist-db.org/security/events";
@@ -59,8 +59,8 @@ User and group information for the eXist-db realm is maintained in the collectio
 
 The following is a sample user account document for "aretter" in the eXist-db realm:
 
-``` 
-                        <account xmlns="http://exist-db.org/Configuration" id="11">
+```xml
+<account xmlns="http://exist-db.org/Configuration" id="11">
     <name>aretter</name>
     <password>{RIPEMD160}Vi7e971INiGmyWGT1bm63bHj1gf=</password>
     <group name="dba"/>
@@ -79,8 +79,8 @@ Note that the `/db/system/security` collection is (by default) only readable and
 
 The LDAP Realm is enabled by default (in `extensions/build.properties`, `include.feature.security.ldap` is set to `true`.) To use the LDAP realm, add an LDAP realm element to `/db/system/security/config.xml`, as in this example:
 
-``` 
-                        <realm id="LDAP" version="1.0" principals-are-case-insensitive="true">
+```xml
+<realm id="LDAP" version="1.0" principals-are-case-insensitive="true">
     <context>
         <authentication>simple</authentication>
         <url>ldap://ad.server.url.here:389</url>
@@ -140,8 +140,8 @@ Due to the variation in implementations across OAuth providers, eXist-db develop
 
 The OAuth Realm is not enabled by default in eXist-db. To enable the OAuth realm, set the `include.feature.security.oauth` property to `true` in `extensions/local.build.properties`, and rebuild eXist-db. Then edit web.xml and controller-config.xml to enable OAuthServlet. After startup eXist-db and add a realm element for OAuth to `/db/system/security/config.xml`, as in this example:
 
-``` 
-                        <realm id="OAuth" version="1.0">
+```xml
+<realm id="OAuth" version="1.0">
     <service name="nnn" key="kkk" secret="sss" provider="facebook"/>
 </realm>
                     
@@ -176,8 +176,8 @@ Every eXist-db database user has an account with a username, password and other 
 
 User and group information is found in the designated XML file `/db/system/users.xml` located in collection `/db/system`. This file is generated during database startup. The following is a simple example of a `users.xml` document:
 
-``` 
-                        <auth>
+```xml
+<auth>
     <groups last-id="3">
         <group name="dba" id="1"/>
         <group name="guest" id="2"/>
@@ -326,8 +326,8 @@ Only the owner has full control over a resource, and it is sometimes important t
 
 For example, to change the owner of the file `r_and_j.xml`, you would do the following:
 
-``` 
-    exist:/db/shakespeare/plays>chown wolf users r_and_j.xml
+```xml
+exist:/db/shakespeare/plays>chown wolf users r_and_j.xml
     exist:/db/shakespeare/plays>ls
     -rwxr-xr--      admin   dba     hamlet.xml
     -rwxr-xr--      admin   dba     macbeth.xml

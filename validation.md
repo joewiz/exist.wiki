@@ -14,8 +14,8 @@ To enable implicit validation, the eXist-db configuration must be changed by edi
 
 ### Validation mode
 
-``` 
-    <validation mode="auto">
+```xml
+<validation mode="auto">
         <entity-resolver>
             <catalog uri="${WEBAPP_HOME}/WEB-INF/catalog.xml" />
         </entity-resolver>
@@ -42,8 +42,8 @@ All grammars (XML schema, DTD) that are used for implicit validation must be reg
 
 It is possible to configure any number of catalog entries in the entity-resolver section of conf.xml . The relative "uri="s are resolved relative to the location of the catalog document.
 
-``` 
-    <validation mode="auto">
+```xml
+<validation mode="auto">
         <entity-resolver>
             <catalog uri="xmldb:exist:///db/grammar/catalog.xml" />
             <catalog uri="${WEBAPP_HOME}/WEB-INF/catalog.xml" />
@@ -55,8 +55,8 @@ A catalog stored in the database can be addressed by a URL like '**xmldb:exist:/
 
 In the preceeding example **${WEBAPP\_HOME}** is substituted by a *file://* URL pointing to the 'webapp'-directory of eXist (e.g. '**$EXIST\_HOME/webapp/**') or the equivalent directory of a deployed WAR file when eXist is deployed in a servlet container (e.g. '**${CATALINA\_HOME}/webapps/exist/**')
 
-``` 
-    <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
     <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
         <public publicId="-//PLAY//EN" uri="entities/play.dtd"/>
         <system systemId="play.dtd" uri="entities/play.dtd"/>
@@ -155,8 +155,8 @@ The jing() and jing-report() functions accept the following parameters:
 
 The validation report contains the following information:
 
-``` 
-    <?xml version='1.0'?>
+```xml
+<?xml version='1.0'?>
     <report>
         <status>valid</status>
         <namespace>MyNameSpace</namespace>
@@ -164,8 +164,8 @@ The validation report contains the following information:
     </report>
 ```
 
-``` 
-    <?xml version='1.0'?>
+```xml
+<?xml version='1.0'?>
     <report>
         <status>invalid</status>
         <namespace>MyNameSpace</namespace>
@@ -175,8 +175,8 @@ The validation report contains the following information:
     </report>
 ```
 
-``` 
-    <?xml version='1.0'?>
+```xml
+<?xml version='1.0'?>
     <report>
         <status>invalid</status>
         <duration unit="msec">2</duration>
@@ -209,8 +209,8 @@ The XML parser (Xerces) compiles all grammar files (dtd, xsd) upon first use. Fo
 
 <!-- end list -->
 
-``` 
-    <?xml version='1.0'?>
+```xml
+<?xml version='1.0'?>
     <report>
     <grammar type="http://www.w3.org/2001/XMLSchema">
         <Namespace>http://www.w3.org/XML/1998/namespace</Namespace>

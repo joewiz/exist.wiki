@@ -125,7 +125,7 @@ In cases this may mean simply removing the existing properties. For instance, pr
 
 On the other hand, it may be useful in cases to preserve well known log enabling properties to reduce confusion amongst those used to these properties. In such cases it is suggested that the property be ignored unless it is set to enable the given log – in which case it will ensure the given log4j logger’s log level is verbose enough to cause the existing messages to be output. For instance, one might have something like
 
-``` java
+```java
    private static final boolean VERBOSE_SERVER;
    static
    {
@@ -140,7 +140,7 @@ On the other hand, it may be useful in cases to preserve well known log enabling
 
 in the existing code. The static portions above can be left as is and the remainder changed to:
 
-``` java
+```java
    import org.apache.log4j.Level;
    import org.apache.log4j.Logger;
 
@@ -159,7 +159,7 @@ in the existing code. The static portions above can be left as is and the remain
 
 This example assumes that output from the given log4j logger should be completely enabled, i.e. for all log levels, when the existing property is set. One can also use logic like:
 
-``` java
+```java
    if ( VERBOSE_SERVER )
      if ( !serverLogger.isDebugEnabled() )
        serverLogger.setLevel( Level.DEBUG );
@@ -176,7 +176,7 @@ When an existing property’s behavior is changed or when log4j configuration is
 
 In cases you will find existing code like:
 
-``` java
+```java
    if ( VERBOSE_SERVER )  // static final boolean
    {
      // various computations and assignment
@@ -188,7 +188,7 @@ the if block may include System.out.println()’s or the results of the block ma
 
 In either case, the code is intended to avoid the block of computations and assignments unless their results are to be used. This intent can be satisfied by use of one of log4j’s is\*Enabled() methods. For example:
 
-``` java
+```java
    if ( serverLogger.isDebugEnabled() )
    {
      // various computations and assignment that will only be used
@@ -199,7 +199,7 @@ In either case, the code is intended to avoid the block of computations and assi
 
 The log4j Logger class provides a set of methods for this purpose including:
 
-``` java
+```java
    public boolean isTraceEnabled();
    public boolean isDebugEnabled();
    public boolean isInfoEnabled();
@@ -219,9 +219,8 @@ These out-of-the-box configuration should generally be kept fairly simple (see �
 
 To turn on a given logging level for all loggers, find the log4j.root property and change the priority value to the desired level. For instance, change
 
-``` 
-                
-    <root>
+```xml
+<root>
         <priority value="debug"/>
         <appender-ref ref="exist.core"/>
     </root>
@@ -231,9 +230,8 @@ To turn on a given logging level for all loggers, find the log4j.root property a
 
 to
 
-``` 
-                
-    <root>
+```xml
+<root>
         <priority value="info"/>
         <appender-ref ref="exist.core"/>
     </root>
@@ -243,9 +241,8 @@ to
 
 Of course this will result in a cacophony of log output, so you’ll generally want to adjust the logging level at a more specific level. To do this you can append a line to the properties file of following form:
 
-``` 
-                
-    <category name="targetedLoggerName" additivity="false">
+```xml
+<category name="targetedLoggerName" additivity="false">
         <priority value="desiredLogLevel"/>
         <appender-ref ref="exist.xacml"/>
     </category>
@@ -255,9 +252,8 @@ Of course this will result in a cacophony of log output, so you’ll generally w
 
 For instance, you would add
 
-``` 
-                
-    <category name="org.exist.security" additivity="false">
+```xml
+<category name="org.exist.security" additivity="false">
         <priority value="info"/>
         <appender-ref ref="exist.security"/>
     </category>
@@ -368,7 +364,7 @@ Performance
 
 The operation of log4j’s Logger class’s logging methods for issuing log events can be roughly summed up as:
 
-``` java
+```java
 public void  log( Level level, Object message )
 {
   if ( isEnabledFor( level ) )
@@ -398,7 +394,7 @@ Don’t assume a log’s level cannot change
 
 One of the big advantages of log4j is that administrators can easily change the level setting of any logger at any time. One can easily completely break this by following conventions common in existing XXXXXXXXX logging code, e.g.:
 
-``` java
+```java
  static boolean  LOG_ENABLED = logger.isInfoEnabled ();
 …
 public void someMethod()
@@ -414,7 +410,7 @@ Don’t check whether the log level is enabled before every log call
 
 Do not write code such as:
 
-``` java
+```java
 if ( logger.isDebugEnabled() )
   logger.debug( "Some constant string" );
   
@@ -422,7 +418,7 @@ if ( logger.isDebugEnabled() )
 
 Such code results in essentially no savings when isDebugEnabled() is true but logger being checked twice to determine if it is debug enabled in the case when isDebugEnabled() is true. Besides this it makes the code more verbose and harder to read. In such cases one should simple do:
 
-``` java
+```java
 logger.debug( "Some constant string" );
             
 ```
@@ -431,7 +427,7 @@ Do avoid doing additional work for logging unless the logger is enabled
 
 If last example instead looked like:
 
-``` java
+```java
 if ( logger.isDebugEnabled() )
   logger.debug( "Object " + object.getDisplayIdentity() + 
                 " is being deleted" );
@@ -444,7 +440,7 @@ On the other hand, this technique should not be used when you are all but certai
 
 Another technique to avoid unnecessary work is to leverage the fact that Logger’s take objects, not Strings, as arguments. Thus one might have:
 
-``` java
+```java
 SomeClass  someObj = new SomeClass(…);
 logger.info( someObj );
 ```
@@ -455,7 +451,7 @@ Do hoist log level checks outside of very tight loops
 
 For cases where a given log level will usually not be enabled, e.g. for trace and debug log messages, one should avoid repeated checks within a tight loop. As an example:
 
-``` java
+```java
 {
   final boolean  traceEnabled = logger.isTraceEnabled();
   for ( int ii = 0; ii < n; ++ii )

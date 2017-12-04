@@ -28,7 +28,7 @@ declare namespace test="http://exist-db.org/xquery/xqsuite";
 
 A function in the module will be considered by the test runner if it has at least one `test:assertXXX` annotation, where "XXX" stands for the annotation type ("assertEquals", "assertEmpty" ...). Other functions - including private ones - will be simply ignored. A minimal example may thus look as follows:
 
-``` xquery
+```xquery
 declare %test:assertEquals("Hello world") function local:hello() {
     "Hello world"
 };
@@ -40,7 +40,7 @@ When the test runner encounters this function, it will evaluate it once and comp
 
 The simple example above does not expect any parameters. To test a function which does take parameters, use the `%test:arg` annotation in combination with one or more assertions:
 
-``` xquery
+```xquery
 declare
     %test:arg("n", 1) %test:assertEquals(1)
     %test:arg("n", 5) %test:assertEquals(120)
@@ -62,7 +62,7 @@ To test a function which takes a sequence with more than one item for a paramete
 
 If all function parameters expect exactly one value, you can also use a shorter form of `%test:arg`: instead of specifying one `%test:arg` annotation for every parameter, use a single `%test:args` annotation to define all parameter values at once. `%test:args` simply takes a list of values. Each value is mapped to exactly one function parameter. Example:
 
-``` xquery
+```xquery
 declare
     %test:args("Hello", "world")
     %test:assertEquals("Hello world")
@@ -75,7 +75,7 @@ function local:hello($greet as xs:string, $user as xs:string) {
 
 XQuery annotation parameters need to be literal values, so only strings and numbers are allowed. XQSuite thus applies type conversion to every argument as well as to values used in assertions. For example, the following function expects a parameter of type `xs:date`:
 
-``` xquery
+```xquery
 declare
     %test:args("2012-06-26")
     %test:assertEquals("26.6.2012")
@@ -136,7 +136,7 @@ To run a suite of tests, you need to create a main XQuery which
 
 For a complete example, store the following XQuery module into the database as `math.xql`:
 
-``` xquery
+```xquery
 xquery version "3.0";
 
 module namespace m="http://foo.org/xquery/math";
@@ -156,7 +156,7 @@ function m:factorial($n as xs:int) as xs:int {
 
 To run the tests in this module, create a main XQuery called `suite.xql` and store it into the same collection:
 
-``` xquery
+```xquery
 xquery version "3.0";
 
 import module namespace test="http://exist-db.org/xquery/xqsuite" 
@@ -175,7 +175,7 @@ In the main XQuery, the function: `inspect:module-functions` returns a function 
 
 `test:suite` returns the results of the tests as an XML fragment using the schema defined by the xUnit test tool. The xUnit format is supported by many systems, e.g. Jenkins, and is thus a good choice, even though it was designed for Java and not XQuery. For every XQuery module tested, `test:suite` creates one testsuite element. The result of each test run is output as a testcase element. It will be empty if the test has passed. If the test failed, there will be a failure element containing the expected result of the function, and an output element with the actual result. An example is given below:
 
-``` xml
+```xml
 <testsuites>
     <testsuite package="http://exist-db.org/xquery/test/bang" timestamp="2012-10-16T10:30:12.966+02:00" failures="1" tests="19" time="PT0.046S">
         <testcase name="constructor" class="bang:constructor"/>

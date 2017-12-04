@@ -84,8 +84,8 @@ The following sections describe the attributes and child elements of the above e
 
 This element contains basic default storage settings for eXist-db, including memory and system limits. Only one db-connection should be specified. An example configuration for the native back-end is shown below:
 
-``` 
-                        <db-connection cacheSize="48M" collectionCache="24M" database="native"
+```xml
+<db-connection cacheSize="48M" collectionCache="24M" database="native"
         files="webapp/WEB-INF/data" pageSize="4096" nodesBuffer="-1">
       <pool min="1" max="15" sync-period="240000" wait-before-shutdown="60000"/>
       <!--default-permissions collection="0775" resource="0775" /-->
@@ -197,8 +197,8 @@ Specifies the default permissions for all resources and collections in eXist (se
 
 This element sets parameters on how XML files are to be indexed by eXist. An example configuration is shown below:
 
-``` 
-                        <indexer caseSensitive="no"
+```xml
+<indexer caseSensitive="no"
     suppress-whitespace="both" index-depth="1"
     tokenizer="org.exist.storage.analysis.SimpleTokenizer"
     validation="no">
@@ -273,8 +273,8 @@ This element sets parameters on how XML files are to be indexed by eXist. An exa
 
 This section configures optional indexing modules. Beginning with version 1.2, eXist features a modularized indexing architecture, which allows new indexes to be plugged into the indexing pipeline. The modules section lists and configures the indexes that will be available to the database:
 
-``` 
-                            <modules>
+```xml
+<modules>
     <module id="ngram-index" class="org.exist.indexing.ngram.NGramIndex"
         file="ngram.dbx" n="3"/>
     <!--
@@ -315,8 +315,8 @@ This section is used to configure asynchronous jobs with eXist's internal schedu
 
 Below is an example which configures a [BackupSystemTask](backup#backuptask):
 
-``` 
-                        <scheduler>
+```xml
+<scheduler>
     <job type="system" class="org.exist.storage.BackupSystemTask" cron-trigger="0 0 */6 * * ?">
         <parameter name="dir" value="backup"/>
         <parameter name="suffix" value=".zip"/>
@@ -407,8 +407,8 @@ Please refer to the corresponding documentation on [XML Validation](validation).
 
 Inserting new nodes into a document can lead to fragmentation in the DOM storage file. eXist will thus trigger a defragmentation run if the fragmentation exceeds a certain limit. The frequency of such defragmentation runs can be configured in the xupdate section. The main parameter is called `allowed-fragmentation`:
 
-``` 
-                        <xupdate allowed-fragmentation="20" enable-consistency-checks="no" />
+```xml
+<xupdate allowed-fragmentation="20" enable-consistency-checks="no" />
                     
 ```
 
@@ -422,8 +422,8 @@ Inserting new nodes into a document can lead to fragmentation in the DOM storage
 
 ### xquery
 
-``` 
-                        <xquery enable-java-binding="no" enable-query-rewriting="no" enforce-index-use="always" disable-deprecated-functions="no" raise-error-on-failed-retrieval="no" backwardCompatible="no">
+```xml
+<xquery enable-java-binding="no" enable-query-rewriting="no" enforce-index-use="always" disable-deprecated-functions="no" raise-error-on-failed-retrieval="no" backwardCompatible="no">
     <builtin-modules>
         <!-- Default Modules -->
         <module class="org.exist.xquery.functions.util.UtilModule"

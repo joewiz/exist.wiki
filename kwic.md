@@ -22,7 +22,7 @@ The module is part of the main `exist.jar`, so we can use a resource link here.
 
 The easiest way to get KWIC output is to call the `kwic:summarize` function on an element node returned from a full text or ngram query:
 
-``` xquery
+```xquery
 import module namespace kwic="http://exist-db.org/xquery/kwic";
 for $hit in doc("/db/shakespeare/plays/hamlet.xml")//SPEECH[ft:query(., "'nature'")] 
 order by ft:score($hit) descending
@@ -32,7 +32,7 @@ return
 
 Every call to `kwic:summarize` will return an HTML paragraph containing 3 spans with the text before and after each match as well as the match text itself:
 
-``` xml
+```xml
 <p>
     <span class="previous">... s effect, sir; after what flourish your </span>
     <span class="hi">nature</span>
@@ -55,7 +55,7 @@ The config element, passed to `kwic:summarize` as second parameter, determines t
 
 If you look at the output of above query, you may notice that a space is missing between words if the previous or following chunk extends to a different LINE element. Also, it would be nicer to only display text from LINE elements and to ignore SPEAKER or STAGEDIR tags. This can be achieved with the help of a callback function:
 
-``` xquery
+```xquery
 import module namespace kwic="http://exist-db.org/xquery/kwic";
                 
 declare function local:filter($node as node(), $mode as xs:string) as xs:string? {
@@ -85,7 +85,7 @@ To get more control over the output, you can directly call `kwic:get-summary`, w
 
 Before passing nodes to `kwic:get-summary` you have to *expand* them, which basically means to create an in-memory copy in which all matches are properly marked up with exist:match tags. The main part of the query should look as follows:
 
-``` xquery
+```xquery
 for $hit in doc("/db/shakespeare/plays/hamlet.xml")//SPEECH[ft:query(., "'nature'")]
 let $expanded := kwic:expand($hit)
 order by ft:score($hit) descending
@@ -98,7 +98,7 @@ In this example, we select the first exist:match only, thus ignoring all other m
 
 Sometimes you may also want to change the context to restrict the KWIC display to certain elements within the larger query context, e.g. paragraphs within sections. The following example still queries SPEECH, but displays a KWIC entry for each LINE with a match, grouped by speech:
 
-``` xquery
+```xquery
 for $hit in doc("/db/shakespeare/plays/hamlet.xml")//SPEECH[ft:query(., "nature")]
 let $expanded := kwic:expand($hit)
 order by ft:score($hit) descending
@@ -123,7 +123,7 @@ Sometimes you don't want to use the KWIC module, but you would still like to hav
 
 You can achieve the same within an XQuery by calling the extension function `util:expand`:
 
-``` xquery
+```xquery
 let $expanded := util:expand($hit, "expand-xincludes=no")
 return $expanded//exist:match
 ```

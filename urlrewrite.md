@@ -22,7 +22,7 @@ index.xql?feed=HowTo/OxygenXML/\&ref=eXistXmlRpcChanged
 
 The XQuery code which does the rewrite magic is shown below:
 
-``` xquery
+```xquery
         let $params := subsequence(analyze-string($exist:path, '^/?(.*)/([^/]+)$')//fn:group, 2)
         (: the deprecated text module is not available anymore in eXist-db 3.0
            analyze-string() can used whereever text:groups() was used before :)
@@ -42,7 +42,7 @@ Relative URLs within forward or redirect elements are interpreted relative to th
 
 If you want the user to see the rewritten URL, you can replace the forward action with a redirect. A common use for redirect is to send the user to a default page:
 
-``` xquery
+```xquery
 if ($exist:path eq '/') then
     <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
         <redirect url="index.xml"/>
@@ -51,8 +51,8 @@ if ($exist:path eq '/') then
 
 If no action is specified within the dispatch element, the request will just be passed through the filter chain and will be handled the normal way. The same happens if the action is an element ignore. For example, the simplest controller script would consist of a single ignore:
 
-``` xml
-        <ignore xmlns="http://exist.sourceforge.net/NS/exist">
+```xml
+<ignore xmlns="http://exist.sourceforge.net/NS/exist">
             <cache-control cache="yes"/>
         </ignore>
 ```
@@ -126,7 +126,7 @@ You define a view pipeline by adding a view element to the dispatch fragment ret
 
 For example, most of the documentation that comes with eXist is written in the docbook format and needs to be send through an XSLT stylesheet (`webapp/stylesheets/db2html.xsl`) to be transformed into HTML. This is done by returning the following dispatch fragment from `webapp/controller.xql`:
 
-``` xml
+```xml
 <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
     <view>
         <forward servlet="XSLTServlet">
@@ -144,7 +144,7 @@ If any step in the pipeline generates an error or returns an HTTP status code \>
 
 We can also pass a request through more than one "view". The following fragment applies two stylesheets in sequence (code taken from `webapp/xquery/controller.xql`):
 
-``` xquery
+```xquery
 if ($name eq 'acronyms.xql') then
     <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
         <!-- query results are passed to XSLT servlet via request attribute -->
@@ -182,7 +182,7 @@ Let's have a look at a more complex example: the XQuery sandbox web application 
 
 Older versions of the sandbox used the `util:eval` function to evaluate the query. However, this has side-effects because util:eval executes the query within the context of another query. Some features like module imports will not work properly this way. To avoid util:eval, the controller code below passes the user-supplied query to XQueryServlet first, then post-processes the returned result and stores it into a session for later use by the ajax frontend:
 
-``` xquery
+```xquery
 if (starts-with($path, '/sandbox/execute')) then
     let $query := request:get-parameter("qu", ())
     let $startTime := util:system-time()
@@ -276,7 +276,7 @@ The forward directive accepts an optional attribute `absolute="yes|no"` to handl
 
 For example, to forward all requests starting with a path `/libs/` to a directory within the `webapp` folder of eXist, you can use the following snippet:
 
-``` xquery
+```xquery
 if (starts-with($exist:path, "/libs/")) then
     <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
         <forward url="/{substring-after($exist:path, '/libs/')}" absolute="yes"/>

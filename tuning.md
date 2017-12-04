@@ -36,7 +36,7 @@ Each of the core database files and indexes has a page cache. The main purpose o
 
 All caches share a single memory pool, whose size is determined by the attribute `cacheSize` in the db-connection section of `conf.xml`. The global cache manager will dynamically grant more memory to caches while they are under load and free the memory used by idle caches.
 
-``` xml
+```xml
 <db-connection cacheSize="48M" collectionCache="24M" database="native"
         files="webapp/WEB-INF/data" pageSize="4096" nodesBuffer="-1">
 ```
@@ -89,7 +89,7 @@ If you experience memory issues or observe a constantly decreasing performance w
 
 Keeping your [index definitions](indexing#N10422) simple makes it easier for the query optimizer to resolve dependencies. In particular, avoid context-dependant index definitions unless you really have a reason to use them. A context-dependant index is defined on a path like `/book/chapter/title`, while general indexes are defined on a simple element or attribute qname:
 
-``` xquery
+```xquery
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <index>
         <!-- Range indexes by qname -->
@@ -202,7 +202,7 @@ will again force eXist-db into step-by-step evaluation.
 
 This is a variation of the problems discussed above. Many users tend to formulate SQL-style queries using an explicit "where" clause:
 
-``` xquery
+```xquery
 for $e in //entry 
 where $e/@type = 'subject'
 return $e
@@ -210,7 +210,7 @@ return $e
 
 This could be rewritten as:
 
-``` xquery
+```xquery
 for $e in //entry[@type = 'subject'] 
 return $e
 ```
@@ -237,7 +237,7 @@ The comparison will be true if b's string value matches one of the strings in th
 
 The XQuery 3.0 group by feature is much more efficient than using e.g. distinct-values. For example, to order the results of a query by the value of the child element SPEAKER, you may have used:
 
-``` xquery
+```xquery
 xquery version "3.0";
 
 let $query := "king"
@@ -253,7 +253,7 @@ return
 
 The XQuery 3.0 variant with group by is much more efficient:
 
-``` xquery
+```xquery
 let $query := "king"
 for $speechBySpeaker in //SPEECH[ft:query(., $query)]
 group by $speaker := $speechBySpeaker/SPEAKER
@@ -268,7 +268,7 @@ return
 
 If you need to query multiple collections which are on the same level of the collection hierarchy, you could use a for loop to iterate over the collection paths. However, this forces the query engine to process the remaining expression once for each collection. It is thus better to construct the initial node set once and use it as input for the main expression. For example:
 
-``` xquery
+```xquery
 for $path in ('/db/a', '/db/b')
 for $result in collection($path)//test[...]
 return
@@ -277,7 +277,7 @@ return
 
 will be less efficient than:
 
-``` xquery
+```xquery
 let $docs :=
     for $path in ('/db/a', '/db/b') return $collection($path)
 for $result in $docs//test[...]
@@ -289,7 +289,7 @@ return
 
 eXist-db can navigate the ancestor axis as fast as the descendant axis. It can thus be more efficient to build a query bottom-up instead of top-down. Here's a top-down example:
 
-``` xquery
+```xquery
 for $section in collection("/db/articles")//section
 for $match in $section//p[contains(., "XML")]
 return
@@ -303,7 +303,7 @@ This query walks through a set of sections and queries each of them for paragrap
 
 The nested for loop again forces the query engine into a step-by-step iteration over the section elements. We can avoid this by using a bottom-up approach:
 
-``` xquery
+```xquery
 for $match in collection("/db/articles")//section//p[contains(., "XML")]
 return
     <match>
@@ -346,7 +346,7 @@ A typical scenario: a query selects a large number of documents from the databas
 
 In this case it is important to limit the HTML generation to those items which are actually returned. Though the source XML documents may be large, eXist-db will not load them into memory, but just keep references to them. Storing those references into a session does not consume much memory.
 
-``` xquery
+```xquery
 let $nodes := (: select some nodes in the db :)
 let $session := session:set-attribute("result", $nodes) (: store result into session :)
 (: only return the first 10 nodes :)

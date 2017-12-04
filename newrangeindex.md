@@ -28,7 +28,7 @@ Finally, the new range index is implemented as a pluggable module: a separate co
 
 We tried to keep the basic index configuration as much backwards compatible as possible. The old range index is still supported to allow existing applications to run unchanged.
 
-``` xml
+```xml
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <!--from Tamboti-->
     <index xmlns:mods="http://www.loc.gov/mods/v3">
@@ -45,7 +45,7 @@ We tried to keep the basic index configuration as much backwards compatible as p
 
 To use the new range index, wrap the range index definitions into a range element:
 
-``` xml
+```xml
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <!--from Tamboti-->
     <index xmlns:mods="http://www.loc.gov/mods/v3">
@@ -72,7 +72,7 @@ Just as the old range index, the new indexes will be used automatically for gene
 
 Above configuration applies to documents using MODS, a standard for bibliographical metadata. To provide some examples, the following XPath expressions should use the created indexes:
 
-``` xquery
+```xquery
 declare namespace mods="http://www.loc.gov/mods/v3";
 //mods:mods[mods:name/mods:namePart = "Dennis Ritchie"],
 //mods:mods[mods:originInfo/mods:dateIssued = "1978"],
@@ -90,7 +90,7 @@ Add `case="no"` to create a case insensitive index on a string. This is a featur
 
 A collation changes how strings are compared. For example, you can change the strength property of the collation to ignore diacritics, accents or case. So to compare strings ignoring accents or case, you can define an index as follows:
 
-``` xml
+```xml
 <create qname="mods:namePart" 
         type="xs:string" 
         collation="?lang=en-US&amp;strength=primary"/>
@@ -106,7 +106,7 @@ If you know you will often use a certain combination of filters, you can combine
 
 you could create a combined index on mods:name as follows:
 
-``` xml
+```xml
 <range>
     <create qname="mods:name">
         <field name="name-type" match="@type" type="xs:string"/>
@@ -125,7 +125,7 @@ The index is also used if you only query one of the defined fields, e.g.: //mods
 
 You can create as many combined indexes as you like, even if some of them refer to elements which are nested inside other elements having a different index. For example, to index a complete MODS record, we could create one nested index on the root element: mods:mods, and include all attributes or simple descendant elements we may want to query at the same time. mods:name - even though a child of mods:mods - is a complex element, so we want it to have a separate index as shown above. We thus define both indexes:
 
-``` xml
+```xml
 <range>
     <create qname="mods:name">
         <field name="name-type" match="@type" type="xs:string"/>
@@ -142,7 +142,7 @@ You can create as many combined indexes as you like, even if some of them refer 
 
 This allows a more complex query to be optimized:
 
-``` xquery
+```xquery
 //mods:mods[mods:name[@type = "personal"]
            [mods:namePart = "Dennis Ritchie"]] 
            [mods:originInfo/mods:dateIssued = "1979"]
@@ -154,7 +154,7 @@ In this case, the mods:dateIssued lookup will be done first, which presumably re
 
 For combined indexes, you can specify conditions to restrict the values being indexed to those contained in elements that have an attribute meeting certain criteria:
 
-``` xml
+```xml
 <range>
             <create qname="tei:term">
                 <condition attribute="type" value="main"/>
@@ -192,7 +192,7 @@ Internally the query optimizer will rewrite range lookup expressions into optimi
 
 Given the following index configuration:
 
-``` xml
+```xml
 <range>
     <create qname="SPEAKER" type="xs:string"/>
     <create qname="SPEECH">

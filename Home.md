@@ -86,7 +86,7 @@ General Links
 | [XForms](xforms):                               | XForms support in eXist-db (using betterFORM or XSLTForms).                                                                                                                          |
 | [The xmldb module](xmldb):                      | Functions for manipulating database contents.                                                                                                                                        |
 | [XQDoc](xqdoc):                                 | The format for documenting XQuery library and main modules.                                                                                                                          |
-| [XQuery Update Extensions](update_ext.xml):         | Extensions to update document fragments from within an XQuery.                                                                                                                       |
+| [XQuery Update Extensions](update_ext):         | Extensions to update document fragments from within an XQuery.                                                                                                                       |
 | [XQuery Debugger](debugger)                     | A debugging interface to XQuery code on the server. This is functional, but incomplete (the client side in particular). We used emacs and vi as our main clients during development. |
 | [XSL Transformations](xsl-transform)            | The transform module provides functions for directly applying an XSL stylesheet to an XML fragment within an XQuery script.                                                          |
 
@@ -98,12 +98,12 @@ Links to Documentation for Specific Features
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [Getting Started with Web Application Development in eXist-db](development-starter): | eXist-db provides a complete platform for the development of rich web applications based on XML and related technologies |
 | [Building eXist-db](building):                                                       | Compiling and building eXist-db from GitHub.                                                                             |
-| [eXist-db Developer Manifesto](devguide_manifesto.xml):                                  | Guidelines for contributing to the eXist-db codebase.                                                                    |
-| [Code Review Guide](devguide_codereview.xml):                                            | Notes on reviewing code during development.                                                                              |
+| [eXist-db Developer Manifesto](devguide_manifesto):                                  | Guidelines for contributing to the eXist-db codebase.                                                                    |
+| [Code Review Guide](devguide_codereview):                                            | Notes on reviewing code during development.                                                                              |
 | [Test Guide](xqsuite):                                                               | Perform XQuery tests with the XQuery unit test suite.                                                                    |
-| [Log4J Logging Guide](devguide_log4j.xml):                                               | How use Log4J within eXist-db code.                                                                                      |
-| [Developer's Guide to Modularized Indexes](devguide_indexes.xml):                        | Describes how modularized indexes work through a use case.                                                               |
-| [A Beginners Guide to XRX with eXist](beginners-guide-to-xrx-v4.xml):                    | Describes how to use XForms to perform CRUD operations within an XRX framework.                                          |
+| [Log4J Logging Guide](devguide_log4j):                                               | How use Log4J within eXist-db code.                                                                                      |
+| [Developer's Guide to Modularized Indexes](devguide_indexes):                        | Describes how modularized indexes work through a use case.                                                               |
+| [A Beginners Guide to XRX with eXist](beginners-guide-to-xrx-v4):                    | Describes how to use XForms to perform CRUD operations within an XRX framework.                                          |
 
 Development Links
 
@@ -111,8 +111,8 @@ Development Links
 
 |                                                                       |                                                   |
 | --------------------------------------------------------------------- | ------------------------------------------------- |
-| [Production use Good Practice](production_good_practice.xml):         | Best Practices for production environments.       |
-| [Proxying eXist-db behind a Web Server](production_web_proxying.xml): | How to proxy eXist-db behind various web servers. |
+| [Production use Good Practice](production_good_practice):         | Best Practices for production environments.       |
+| [Proxying eXist-db behind a Web Server](production_web_proxying): | How to proxy eXist-db behind various web servers. |
 
 Production Use Links
 

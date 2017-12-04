@@ -42,8 +42,7 @@ If the server receives an HTTP GET request, it first tries to locate known param
 
 If the path resolves to a database collection, the retrieved results are returned as an XML fragment. An example fragment is shown below:
 
-``` 
-                        
+```xml
 <exist:result xmlns:exist="http://exist.sourceforge.net/NS/exist">
     <exist:collection name="/db/xinclude" owner="guest" group="guest" 
         permissions="rwur-ur-u">
@@ -115,7 +114,7 @@ Documents can be stored or updated using an HTTP PUT request. The request URI po
 
 For example, the following Python script stores a document (the name of which is specified on the command-line) in the database collection `/db/test`, which will be created if this collection does not exist. Note that the HTTP header field `content-type` is specified as `application/xml`, since otherwise the document is stored as a binary resource.
 
-``` java
+```java
 import httplib
 import sys
 from string import rfind
@@ -165,8 +164,7 @@ If the root node of the fragment uses the XUpdate namespace (`http://www.xmldb.o
 
 The structure of the POST XML request is as follows:
 
-``` 
-                        
+```xml
 <query xmlns="http://exist.sourceforge.net/NS/exist"
     start="[first item to be returned]" 
     max="[maximum number of items to be returned]"
@@ -183,7 +181,7 @@ The structure of the POST XML request is as follows:
 
 The root element `query` identifies the fragment as an extended query request, and the XQuery expression for this request is enclosed in the `text` element. The start, max, cache and session-id attributes have the same meaning as the corresponding GET parameters. Optional output properties, such as pretty-print, may be passed in the `properties` element. An example of POST for Perl is provided below:
 
-``` java
+```java
 require LWP::UserAgent;
 
 $URL = 'http://localhost:8080/exist/rest/db/';
@@ -222,8 +220,7 @@ if($res->is_success) {
 
 The returned query results are enclosed in the exist:result element, which are shown below for the above example:
 
-``` 
-                        
+```xml
 <exist:result xmlns:exist="http://exist.sourceforge.net/NS/exist" hits="2628" start="1" count="10">
 <SPEECH xmlns:exist="http://exist.sourceforge.net/NS/exist">
     <SPEAKER>BERNARDO</SPEAKER>

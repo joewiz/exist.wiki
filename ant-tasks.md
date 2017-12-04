@@ -6,8 +6,8 @@ eXist-db provides a library for the [Ant](http://ant.apache.org) build tool to a
 
 In your build file, import the eXist-db tasks as follows:
 
-``` 
-                    <typedef resource="org/exist/ant/antlib.xml" uri="http://exist-db.org/ant">
+```xml
+<typedef resource="org/exist/ant/antlib.xml" uri="http://exist-db.org/ant">
     <classpath refid="classpath.core"/>
 </typedef>
                 
@@ -15,8 +15,8 @@ In your build file, import the eXist-db tasks as follows:
 
 The classpath has to be defined before as follows
 
-``` 
-                    <path id="classpath.core">
+```xml
+<path id="classpath.core">
     <fileset dir="${server.dir}/lib/core">
         <include name="*.jar"/>
     </fileset>
@@ -55,8 +55,8 @@ All tasks share the following common attributes:
 
 The store task uploads and stores the specified documents into the database. Documents are specified through one or more filesets or as single source file. The following attributes are recognized:
 
-``` 
-                    <xdb:store xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:store xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays"
     createcollection="true">
     <fileset dir="samples/shakespeare"> 
@@ -98,14 +98,14 @@ The store task uploads and stores the specified documents into the database. Doc
 
 The remove task removes a single resource or collection from the collection specified in the uri attribute.
 
-``` 
-                    <xdb:remove xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:remove xmlns:xdb="http://exist-db.org/ant"
   uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resource="hamlet.xml"/>
                 
 ```
 
-``` 
-                    <xdb:remove xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:remove xmlns:xdb="http://exist-db.org/ant"
   uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare" collection="plays"/>
                 
 ```
@@ -120,8 +120,8 @@ The remove task removes a single resource or collection from the collection spec
 
 The create task creates a single empty collection from the collection specified in the uri attribute.
 
-``` 
-                    <xdb:create xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:create xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare" collection="plays"/>
                 
 ```
@@ -136,7 +136,7 @@ The create task creates a single empty collection from the collection specified 
 
 The exist task is a condition that checks whether a resource or collection as specified in the uri attribute exists or not. An ant target can be executed conditionally depending on the property set or not set by the condition.
 
-``` xml
+```xml
 <condition property="exists">
     <xdb:exist xmlns:xdb="http://exist-db.org/ant"
         uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resource="hamlet.xml"/>
@@ -150,14 +150,14 @@ The exist task is a condition that checks whether a resource or collection as sp
 
 The list task returns a list of all resources and/or conditions in the collection specified in the uri attribute.
 
-``` 
-                    <xdb:list xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:list xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resources="true" outputproperty="resources"/>
                 
 ```
 
-``` 
-                    <xdb:list xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:list xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare" collections="true" outputproperty="collections"/>
                 
 ```
@@ -178,14 +178,14 @@ The list task returns a list of all resources and/or conditions in the collectio
 
 The copy task copies a resource or collection to a new destination.
 
-``` 
-                    <xdb:copy  xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:copy  xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resource="hamlet.xml" destination="sub"/>
                 
 ```
 
-``` 
-                    <xdb:copy  xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:copy  xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare" collection="plays" destination="sub"/>
                 
 ```
@@ -206,14 +206,14 @@ The copy task copies a resource or collection to a new destination.
 
 The move task moves a resource or collection to a new destination.
 
-``` 
-                    <xdb:move xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:move xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resource="hamlet.xml" destination="sub"/>
                 
 ```
 
-``` 
-                    <xdb:move xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:move xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare" collection="plays" destination="sub"/>
                 
 ```
@@ -236,8 +236,8 @@ The xpath task executes an XPath expression. The output of the script is discard
 
 The XPath may either be specified through the query attribute or within the text content of the element. A optional namespace may be used for the query.
 
-``` 
-                    <xdb:xpath xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:xpath xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db" query="/example-queries/query"/>
                 
 ```
@@ -268,8 +268,8 @@ The xquery task executes an XQuery expression. This task is primarily intended f
 
 The XQuery may either be specified through an URI, the query attribute or within the text content of the element. External variables declared in the XQuery can be set via one or more nested \<variable\> elements. You can also use the loadfile task to load the query from a file as in the following example:
 
-``` 
-                    <loadfile property="xquery" srcFile="wzb.xq"/>
+```xml
+<loadfile property="xquery" srcFile="wzb.xq"/>
 <xdb:xquery  xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db" query="${xquery}"
     user="guest" password="guest-passwd">
@@ -279,8 +279,8 @@ The XQuery may either be specified through an URI, the query attribute or within
                 
 ```
 
-``` 
-                    <xdb:xquery  xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:xquery  xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db" 
     queryUri="http://www.example.com/query/xquery-task.xql"
     user="guest" password="guest-passwd">
@@ -310,14 +310,14 @@ The XQuery task accepts the following attributes in addition to the common ones:
 
 The extract task dumps a resource or collection to a file or directory.
 
-``` 
-                    <xdb:extract xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:extract xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" resource="hamlet.xml" destfile="/tmp/hamlet.xml"/>
                 
 ```
 
-``` 
-                    <xdb:extract xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:extract xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc/db/shakespeare/plays" destdir="/tmp" subcollections="true" createdirectories="true"/>
                 
 ```
@@ -347,8 +347,8 @@ The extract task dumps a resource or collection to a file or directory.
 
 Creates a backup of the specified database collection on the local disk. For example:
 
-``` 
-                    <xdb:backup xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:backup xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db/system"
     dir="${backup.dir}" user="${backup.user}" password="${backup.pass}"/>
                 
@@ -371,8 +371,8 @@ Restores database contents from a backup. The backup is read from location speci
 
 The following example restores the /db/home collection:
 
-``` 
-                    <xdb:restore xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:restore xmlns:xdb="http://exist-db.org/ant"
     uri="xmldb:exist://localhost:8080/exist/xmlrpc" user="admin" password=""
     dir="${backup.dir}/db/home"/>
                 
@@ -382,8 +382,8 @@ The following example restores the /db/home collection:
 
 This task lists all groups defined in eXist-db.
 
-``` 
-                    <xdb:groups xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:groups xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db/system" outputproperty="groups"/>
                 
 ```
@@ -398,8 +398,8 @@ This task lists all groups defined in eXist-db.
 
 This task lists all users defined in eXist-db.
 
-``` 
-                    <xdb:users xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:users xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db/system" outputproperty="users"/>
                 
 ```
@@ -414,8 +414,8 @@ This task lists all users defined in eXist-db.
 
 This task locks a resource for a user.
 
-``` 
-                    <xdb:lock  xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:lock  xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db/shakespeare/plays" resource="hamlet.xml" name="guest"/>
                 
 ```
@@ -430,8 +430,8 @@ This task locks a resource for a user.
 
 This task adds a user.
 
-``` 
-                    <xdb:adduser xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:adduser xmlns:xdb="http://exist-db.org/ant"
 uri="${backup.uri}/db" name="guest" secret="ToPSecreT" primaryGroup="users" />
                 
 ```
@@ -452,8 +452,8 @@ uri="${backup.uri}/db" name="guest" secret="ToPSecreT" primaryGroup="users" />
 
 This task removes a user.
 
-``` 
-                    <xdb:rmuser xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:rmuser xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db" name="guest"/>
                 
 ```
@@ -465,8 +465,8 @@ This task removes a user.
 
 This task changes the password of an user.
 
-``` 
-                    <xdb:password xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:password xmlns:xdb="http://exist-db.org/ant"
 uri="${backup.uri}/db" user="dba-user" password="dba-user-SecreT" name="guest" secret="Guest-Changed-Secret" />
                 
 ```
@@ -485,8 +485,8 @@ uri="${backup.uri}/db" user="dba-user" password="dba-user-SecreT" name="guest" s
 
 This task adds a group.
 
-``` 
-                    <xdb:addgroup xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:addgroup xmlns:xdb="http://exist-db.org/ant"
 uri="${backup.uri}/db" name="guest" />
                 
 ```
@@ -498,8 +498,8 @@ uri="${backup.uri}/db" name="guest" />
 
 This task removes a group.
 
-``` 
-                    <xdb:rmgroup xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:rmgroup xmlns:xdb="http://exist-db.org/ant"
     uri="${backup.uri}/db" name="guest"/>
                 
 ```
@@ -511,8 +511,8 @@ This task removes a group.
 
 This task changes the permissions of a resource or collection.
 
-``` 
-                    <xdb:chmod xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:chmod xmlns:xdb="http://exist-db.org/ant"
         uri="${backup.uri}/db/shakespear/plays" resource="hamlet.xml" mode="group=-write,other=-write"/>
                 
 ```
@@ -556,8 +556,8 @@ This task changes the permissions of a resource or collection.
 
 This task changes the owner of a resource or collection.
 
-``` 
-                    <xdb:chown xmlns:xdb="http://exist-db.org/ant"
+```xml
+<xdb:chown xmlns:xdb="http://exist-db.org/ant"
 uri="${backup.uri}/db/shakespeare/plays" resource="hamlet.xml" name="guest" group="guest"/>
                 
 ```
@@ -578,8 +578,8 @@ This example Ant script shows how to copy data from two different instances of e
 
 To use supply your own values for the source and target user, pass, and url properties. Run the default target 'migrate' to copy data from one instance of eXist-db to another.
 
-``` 
-                    <?xml version='1.0'?>
+```xml
+<?xml version='1.0'?>
 <project name="exist-data-migrate" default="migrate" xmlns:xdb="http://exist-db.org/ant">
 <description>Migrate data from one instance of eXist-db to another</description>
 

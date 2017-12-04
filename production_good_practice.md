@@ -81,7 +81,7 @@ eXist-db should be deployed and configured to run whilst following the security 
 
 Typically we would recommend creating an "exist" user account and "exist" user group with no login privileges (i.e. no shell and empty password), changing the permissions of the eXist-db installation to be owned by that user and group, and then running eXist-db using those credentials. An example of this on OpenSolaris might be -
 
-``` bash
+```bash
 $ pfexec groupadd exist
 $ pfexec useradd -c "eXist Native XML Database" -d /home/exist -g exist -m exist
 $ pfexec chown -R exist:exist /opt/eXist 
@@ -140,7 +140,7 @@ Each of these backup mechanisms is schedulable either with eXist-db or with your
 
 ## Web Deployments
 
-eXist-db like any Web Application Server (Tomcat, WebLogic, GlassFish, etc.) should not be directly exposed to the Web. Instead, we would strongly recommend proxying your eXist-db powered Web Application through a Web Server such as [Nginx](http://wiki.nginx.org/Main) or [Apache HTTPD](http://httpd.apache.org/). See [here](production_web_proxying.xml) for further details.
+eXist-db like any Web Application Server (Tomcat, WebLogic, GlassFish, etc.) should not be directly exposed to the Web. Instead, we would strongly recommend proxying your eXist-db powered Web Application through a Web Server such as [Nginx](http://wiki.nginx.org/Main) or [Apache HTTPD](http://httpd.apache.org/). See [here](production_web_proxying) for further details.
 
 If you proxy eXist-db through a Web Server, then you may also configure your firewall to only allow external access directly to the Web Server. If done correctly this also means that web users will not be able to access any eXist-db services except your application which is proxyied into the Web Servers namespace.
 

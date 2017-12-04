@@ -6,7 +6,7 @@ XML-RPC (XML Remote Procedural Call) provides a simple way to call remote proced
 
 The following is a small example, which shows how to talk to eXist-db from Java using the Apache XML-RPC library. This example can be found in `samples/org/exist/examples/xmldb/Retrieve.java`.
 
-``` java
+```java
 public class Retrieve {
 
 protected final static String uri = 
@@ -50,7 +50,7 @@ XML-RPC messages (requests and responses sent between the server and client) are
 
 Querying is as easy using XML-RPC. The following example:
 
-``` java
+```java
 #!/usr/bin/perl
 use RPC::XML;
 use RPC::XML::Client;
@@ -84,7 +84,7 @@ You will find the source code of this example in `samples/xmlrpc/search2.pl`. It
 
 The following example calls the executeQuery method, which returns a unique session id. In this case, the actual results are cached on the server and can be retrieved using the retrieve method.
 
-``` java
+```java
 use RPC::XML;
 #!/usr/bin/perl
 

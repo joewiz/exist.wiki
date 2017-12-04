@@ -24,8 +24,7 @@ To execute an XHTML/XForms document it is sufficient to store it into your datab
 
 betterFORM can also be configured to listen only for a certain collection in the database or to fetch documents from the filesystem (from a directory below the webapp directory) by changing the filter mapping in webapp/WEB-INF/web.xml.
 
-``` 
-                        
+```xml
 <filter-mapping>
     <filter-name>XFormsFilter</filter-name>
     <url-pattern>/apps/*</url-pattern>
@@ -64,8 +63,7 @@ XSLTForms mainly consists of two components:
 
 The XSLT stylesheet can either be applied **server-side** or within the **client**, i.e. the browser. To let the browser do the job, all you have to do is to prepend an XSL processing instruction to your XForms document, pointing to the `xsltforms/xsltforms.xsl` stylesheet:
 
-``` 
-                        
+```xml
 <?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
     ...
@@ -78,8 +76,7 @@ Please have a look at [hello.xml]({xsltforms-demo}/modules/form.xq?form=hello.xh
 
 When applying the stylesheet server-side, you need to make sure serialization parameters are correctly set. For example, you can apply the stylesheet within an [XQueryURLRewrite](urlrewrite) controller pipeline:
 
-``` 
-                        
+```xml
 <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
     <view>
         <forward servlet="XSLTServlet">

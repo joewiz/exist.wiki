@@ -56,8 +56,7 @@ http://exist-db.org/collection-config/1.0
 
 The following example shows a configuration example:
 
-``` 
-                        
+```xml
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <index>
         <!-- Full text index based on Lucene -->
@@ -92,8 +91,7 @@ In the index element are elements that define the various index types. Each inde
 
 If the document to be indexed uses namespaces, you should add a `xmlns` declaration for each of the required namespaces to the index element:
 
-``` 
-                            
+```xml
 <collection xmlns="http://exist-db.org/collection-config/1.0">
     <index xmlns:atom="http://www.w3.org/2005/Atom">
         <fulltext default="none" attributes="no">
@@ -153,7 +151,7 @@ Copy the properties file `extensions/indexes/build.properties` and store it as `
 
 Edit `extensions/indexes/local.build.properties`:
 
-``` 
+```text
 # N-gram module
 include.index.ngram = true
 
@@ -176,8 +174,8 @@ The build process should create a jar file for every index implementation in dir
 
 Once the index module has been built, it can be announced to eXist-db. To activate an index plugin, it needs to be added to the modules section within the global configuration file `conf.xml`:
 
-``` 
-                    <modules>
+```xml
+<modules>
     <module id="ngram-index" class="org.exist.indexing.ngram.NGramIndex"
         file="ngram.dbx" n="3"/>
     <!-- The full text index is always required and should

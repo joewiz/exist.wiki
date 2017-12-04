@@ -137,7 +137,7 @@ This modules implements a Simple custom Query Language which is then converted t
 
 ## Spatial module
 
-Various functions for [GML](http://www.opengeospatial.org/standards/gml) geometries, whether indexed or not. More information about the design is available [here](devguide_indexes.xml).
+Various functions for [GML](http://www.opengeospatial.org/standards/gml) geometries, whether indexed or not. More information about the design is available [here](devguide_indexes).
 
 `Creator:` Pierrick Brihaye `Licence:` LGPL `Status:` experimental
 

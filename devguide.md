@@ -4,7 +4,7 @@
 
 This section provides a quick but broad introduction to the APIs and interfaces provided by eXist. To get started with XQuery development in eXist-db, you should first read the tutorial on [Getting Started with Web Application Development in eXist-db](development-starter).
 
-In another chapter, we look at the basic [REST-style API](devguide_rest.xml) and its available HTTP request operations. Following that, we address Java programmers, and focus on the [XML:DB API](devguide_xmldb.xml) - a standard Java API used to access native XML database services - and its extensions. The following chapters examine the network APIs for [XML-RPC](devguide_xmlrpc.xml) and its methods - this includes the use of XUpdate. [SOAP interface](devguide_soap.xml) is discussed as an alternative to XML-RPC. Finally, we include an important appendix of libraries required to implement specific APIs and interfaces.
+In another chapter, we look at the basic [REST-style API](devguide_rest) and its available HTTP request operations. Following that, we address Java programmers, and focus on the [XML:DB API](devguide_xmldb) - a standard Java API used to access native XML database services - and its extensions. The following chapters examine the network APIs for [XML-RPC](devguide_xmlrpc) and its methods - this includes the use of XUpdate. [SOAP interface](devguide_soap) is discussed as an alternative to XML-RPC. Finally, we include an important appendix of libraries required to implement specific APIs and interfaces.
 
 ## Embedding/Required Libraries
 

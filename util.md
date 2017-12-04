@@ -15,7 +15,7 @@ The util module (function namespace <http://exist-db.org/xquery/util>) contains 
 
 Consider the following simple example script in which any two numbers submitted by a user are added or subtracted:
 
-``` xquery
+```xquery
 xquery version "1.0";
 
 declare namespace request="http://exist-db.org/xquery/request";
